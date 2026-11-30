@@ -37,8 +37,8 @@ android {
     applicationId = "com.example.p5app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 38
-    versionName = "2.19.0"
+    versionCode = 39
+    versionName = "2.20.0"
   }
 
   signingConfigs {
