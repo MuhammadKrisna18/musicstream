@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.sp
 import com.example.p5.R
 import com.example.p5.ui.components.glass.MiniEqualizer
 import com.example.p5.ui.components.glass.glassBorder
+import com.example.p5.ui.home.HomeGreetingPeriod
+import com.example.p5.ui.home.HomeGreetingResolver
 import com.example.p5.ui.theme.AppTheme
 
 @Composable
@@ -80,7 +82,7 @@ fun SearchTopHeader(
             }
 
             Text(
-                text = stringResource(R.string.home_subtitle),
+                text = stringResource(resolveGreetingStringRes()),
                 color = appColors.textSecondary,
                 fontSize = 12.sp,
                 maxLines = 1,
@@ -136,5 +138,14 @@ fun SearchTopHeader(
                 )
             }
         }
+    }
+}
+
+private fun resolveGreetingStringRes(): Int {
+    return when (HomeGreetingResolver.resolvePeriod()) {
+        HomeGreetingPeriod.MORNING -> R.string.home_greeting_morning
+        HomeGreetingPeriod.AFTERNOON -> R.string.home_greeting_afternoon
+        HomeGreetingPeriod.EVENING -> R.string.home_greeting_evening
+        HomeGreetingPeriod.NIGHT -> R.string.home_greeting_night
     }
 }

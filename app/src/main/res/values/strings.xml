@@ -8,7 +8,10 @@
     <string name="nav_library">Koleksi</string>
     <string name="nav_settings">Pengaturan</string>
 
-    <string name="home_subtitle">Kurasi musik &amp; audio berkualitas</string>
+    <string name="home_greeting_morning">Selamat Pagi • Awali hari dengan melodi terbaik</string>
+    <string name="home_greeting_afternoon">Selamat Siang • Teman setia aktivitasmu</string>
+    <string name="home_greeting_evening">Selamat Sore • Santai sejenak nikmati musik</string>
+    <string name="home_greeting_night">Selamat Malam • Alunan tenang menemani malam</string>
     <string name="home_refresh_content_desc">Muat Ulang Beranda</string>
     <string name="search_placeholder">Cari lagu, artis, atau album...</string>
     <string name="search_recent_title">Pencarian Terakhir</string>
