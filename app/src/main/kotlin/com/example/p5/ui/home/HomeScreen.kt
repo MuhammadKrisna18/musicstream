@@ -42,6 +42,7 @@ import com.example.p5.ui.search.components.PlaylistDetailContent
 import com.example.p5.ui.search.components.PlaylistRowSection
 import com.example.p5.ui.search.components.QuickPicksGridSection
 import com.example.p5.ui.search.components.SearchEmptyState
+import com.example.p5.ui.search.components.SearchErrorState
 import com.example.p5.ui.search.components.SearchTopHeader
 import com.example.p5.ui.search.components.SectionDetailContent
 import com.example.p5.ui.search.components.rememberShimmerBrush
@@ -165,7 +166,7 @@ fun HomeScreen(
                                 }
                             }
 
-                            if ((isHomeLoading && homeSections.isEmpty()) || isGenreLoading) {
+                            if (((isHomeLoading || isRefreshing) && homeSections.isEmpty()) || isGenreLoading) {
                                 searchShimmerSkeleton(shimmerBrush)
                             } else {
                                 if (hasPlaylists && homeSections.isEmpty()) {
@@ -234,10 +235,18 @@ fun HomeScreen(
                             }
 
                             if (selectedGenre != null && homeSections.isEmpty() && !isGenreLoading) {
-                                item {
+                                item(key = "home_genre_empty") {
                                     SearchEmptyState(
                                         query = selectedGenre?.title.orEmpty(),
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 32.dp)
+                                    )
+                                }
+                            } else if (selectedGenre == null && homeSections.isEmpty() && !isHomeLoading && !isRefreshing && !hasPlaylists) {
+                                item(key = "home_offline_error") {
+                                    SearchErrorState(
+                                        message = stringResource(R.string.home_offline_error_message),
+                                        onRetry = searchViewModel::refreshHomeFeed,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 48.dp)
                                     )
                                 }
                             }
