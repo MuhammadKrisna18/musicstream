@@ -114,7 +114,7 @@ class InnerTubeBrowseParser(
 
                     if (InnerTubeJsonHelper.isBrowsePlaylistId(browseId)) {
                         itemParser.parsePlaylistFromTwoRow(twoRow, browseId)?.let {
-                            if (!MusicFilterHelper.isExcludedPlaylist(it.title)) parsedPlaylists.add(it)
+                            if (!MusicFilterHelper.isExcludedContent(it.title)) parsedPlaylists.add(it)
                         }
                     } else {
                         itemParser.parseSongFromTwoRow(twoRow)?.let { tracks.add(it) }

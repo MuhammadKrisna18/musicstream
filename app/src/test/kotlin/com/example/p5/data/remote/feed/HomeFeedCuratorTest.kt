@@ -1,34 +1,27 @@
-package com.example.p5.data.remote
+package com.example.p5.data.remote.feed
 
-import com.example.p5.domain.model.Category
+import com.example.p5.data.remote.YouTubeNativeDataSource
 import com.example.p5.domain.model.HomeGenreConfig
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 
-class YouTubeNativeDataSourceTest {
+class HomeFeedCuratorTest {
 
-    private lateinit var dataSource: YouTubeNativeDataSource
-    private val testDispatcher = StandardTestDispatcher()
+    private lateinit var curator: HomeFeedCurator
 
     @Before
     fun setUp() {
         val client = OkHttpClient()
-        dataSource = YouTubeNativeDataSource(
-            okHttpClient = client,
-            ioDispatcher = testDispatcher
-        )
+        val dataSource = YouTubeNativeDataSource(okHttpClient = client)
+        curator = HomeFeedCurator(dataSource)
     }
 
     @Test
-    fun getCategories_returnsConfiguredEightGenresWhenCacheEmpty() {
-        val homeCategories = dataSource.getCategories()
-        val categories = homeCategories.categories
-
+    fun getCategories_returnsConfiguredEightGenres() {
+        val categories = curator.getCategories().categories
         assertEquals(8, categories.size)
         assertEquals(HomeGenreConfig.CATEGORIES.map { it.id }, categories.map { it.id })
         assertEquals(HomeGenreConfig.CATEGORIES.map { it.title }, categories.map { it.title })
@@ -36,7 +29,7 @@ class YouTubeNativeDataSourceTest {
 
     @Test
     fun getCategories_containsAllExpectedGenreTitles() {
-        val titles = dataSource.getCategories().categories.map { it.title }
+        val titles = curator.getCategories().categories.map { it.title }
         val expected = listOf(
             "Pop",
             "Indie Pop",
@@ -52,7 +45,7 @@ class YouTubeNativeDataSourceTest {
 
     @Test
     fun genreCategories_canBeResolvedByHomeGenreConfig() {
-        val categories = dataSource.getCategories().categories
+        val categories = curator.getCategories().categories
         for (category in categories) {
             val genre = HomeGenreConfig.findById(category.id)
             assertNotNull(genre)

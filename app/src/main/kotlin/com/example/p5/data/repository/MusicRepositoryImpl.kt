@@ -1,6 +1,7 @@
 package com.example.p5.data.repository
 
 import com.example.p5.data.remote.YouTubeNativeDataSource
+import com.example.p5.data.remote.feed.HomeFeedCurator
 import com.example.p5.data.remote.playlist.PlaylistCurator
 import com.example.p5.domain.model.ArtistProfile
 import com.example.p5.domain.model.AudioStream
@@ -19,7 +20,8 @@ import kotlinx.coroutines.withContext
 class MusicRepositoryImpl(
     private val youTubeDataSource: YouTubeNativeDataSource,
     private val playlistCurator: PlaylistCurator = PlaylistCurator(youTubeDataSource),
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val homeFeedCurator: HomeFeedCurator = HomeFeedCurator(youTubeDataSource)
 ) : MusicRepository {
 
     override suspend fun searchSongs(query: String, limit: Int): Result<List<Song>> = withContext(ioDispatcher) {
@@ -43,25 +45,25 @@ class MusicRepositoryImpl(
 
     override suspend fun getTrending(limit: Int): Result<List<Song>> = withContext(ioDispatcher) {
         runCatching {
-            youTubeDataSource.getTrending(limit)
+            homeFeedCurator.getTrending(limit)
         }
     }
 
     override suspend fun getHomeCategories(): Result<HomeCategories> = withContext(ioDispatcher) {
         runCatching {
-            youTubeDataSource.getCategories()
+            homeFeedCurator.getCategories()
         }
     }
 
     override suspend fun getHomeFeed(refresh: Boolean): Result<HomeFeed> = withContext(ioDispatcher) {
         runCatching {
-            youTubeDataSource.getHomeFeed(refresh)
+            homeFeedCurator.getHomeFeed(refresh)
         }
     }
 
     override suspend fun getGenreFeed(category: Category): Result<List<HomeSection>> = withContext(ioDispatcher) {
         runCatching {
-            youTubeDataSource.getGenreFeed(category)
+            homeFeedCurator.getGenreFeed(category)
         }
     }
 

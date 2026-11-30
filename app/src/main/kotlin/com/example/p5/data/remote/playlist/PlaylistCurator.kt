@@ -1,23 +1,26 @@
 package com.example.p5.data.remote.playlist
 
 import com.example.p5.data.remote.YouTubeNativeDataSource
+import com.example.p5.data.remote.feed.HomeFeedCurator
 import com.example.p5.data.remote.innertube.MusicFilterHelper
+import com.example.p5.domain.model.HomeGenreConfig
 import com.example.p5.domain.model.Playlist
 import com.example.p5.domain.model.Song
 import java.util.concurrent.ConcurrentHashMap
 
 class PlaylistCurator(
-    private val youTubeDataSource: YouTubeNativeDataSource
+    private val youTubeDataSource: YouTubeNativeDataSource,
+    private val homeFeedCurator: HomeFeedCurator = HomeFeedCurator(youTubeDataSource)
 ) {
     private val playlistTrackCache = ConcurrentHashMap<String, List<Song>>()
 
     suspend fun getCuratedPlaylists(): List<Playlist> {
-        val feedPlaylists = youTubeDataSource.getHomeFeed(refresh = false).playlists
+        val feedPlaylists = homeFeedCurator.getHomeFeed(refresh = false).playlists
             .filter { !MusicFilterHelper.isExcludedPlaylist(it.title) }
         if (feedPlaylists.isNotEmpty()) {
             return feedPlaylists
         }
-        return searchPlaylists("Top Hits Indonesia", limit = 6)
+        return searchPlaylists(HomeGenreConfig.POP.query, limit = 6)
     }
 
     suspend fun getPlaylistTracks(playlist: Playlist): List<Song> {

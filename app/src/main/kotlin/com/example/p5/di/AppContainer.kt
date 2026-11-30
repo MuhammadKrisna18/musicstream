@@ -3,6 +3,7 @@ package com.example.p5.di
 import android.content.Context
 import com.example.p5.data.local.MusicDatabaseHelper
 import com.example.p5.data.remote.YouTubeNativeDataSource
+import com.example.p5.data.remote.feed.HomeFeedCurator
 import com.example.p5.data.remote.playlist.PlaylistCurator
 import com.example.p5.data.repository.DownloadRepositoryImpl
 import com.example.p5.data.repository.FavoriteRepositoryImpl
@@ -87,12 +88,20 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
         YouTubeNativeDataSource(okHttpClient)
     }
 
+    private val homeFeedCurator: HomeFeedCurator by lazy {
+        HomeFeedCurator(youTubeDataSource)
+    }
+
     private val playlistCurator: PlaylistCurator by lazy {
-        PlaylistCurator(youTubeDataSource)
+        PlaylistCurator(youTubeDataSource, homeFeedCurator)
     }
 
     override val musicRepository: MusicRepository by lazy {
-        MusicRepositoryImpl(youTubeDataSource, playlistCurator)
+        MusicRepositoryImpl(
+            youTubeDataSource = youTubeDataSource,
+            playlistCurator = playlistCurator,
+            homeFeedCurator = homeFeedCurator
+        )
     }
 
     override val searchMusicUseCase: SearchMusicUseCase by lazy {

@@ -16,7 +16,7 @@ object MusicFilterHelper {
     )
 
     private val compilationKeywords = listOf(
-        "full album", "fullalbum", "album full", "kumpulan lagu", "daftar lagu",
+        "full album", "fullalbum", "album full", "kumpulan lagu", "koleksi lagu", "daftar lagu",
         "kompilasi", "compilation", "nonstop", "non stop", "non-stop",
         "top 100", "top 50", "top 40", "top 30", "top 20", "top 10",
         "hot 100", "billboard hot", "billboard",
