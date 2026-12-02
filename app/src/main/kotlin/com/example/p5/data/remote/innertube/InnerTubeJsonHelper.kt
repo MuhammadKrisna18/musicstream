@@ -60,12 +60,14 @@ object InnerTubeJsonHelper {
         } else {
             null
         }
-        if (!lastUrl.isNullOrEmpty()) return lastUrl
-        return if (!fallbackVideoId.isNullOrEmpty()) {
+        val rawUrl = if (!lastUrl.isNullOrEmpty()) {
+            lastUrl
+        } else if (!fallbackVideoId.isNullOrEmpty()) {
             MusicConfig.THUMBNAIL_HQ_TEMPLATE.format(fallbackVideoId)
         } else {
             ""
         }
+        return ThumbnailUrlResolver.upgradeUrl(rawUrl)
     }
 
     fun extractMusicThumbnailUrl(

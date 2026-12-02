@@ -35,9 +35,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.example.p5.R
 import com.example.p5.domain.model.Song
+import com.example.p5.ui.components.ArtworkImage
 import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.ActionButtonSizeLg
@@ -93,10 +93,9 @@ fun PlayerAlbumView(
                     endColor = GlassBorderSubtle
                 )
         ) {
-            AsyncImage(
-                model = song.thumbnailUrl,
+            ArtworkImage(
+                imageUrl = song.thumbnailUrl,
                 contentDescription = song.title,
-                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         }

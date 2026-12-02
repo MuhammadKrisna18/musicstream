@@ -98,12 +98,7 @@ fun SongItem(
                         accentGlow = appColors.accent.copy(alpha = 0.5f)
                     )
                 } else {
-                    Modifier.glassBorder(
-                        shape = cardShape,
-                        strokeWidth = StrokeWidthStandard,
-                        startColor = appColors.glassBorderSubtle.copy(alpha = 0.35f),
-                        endColor = Color.Transparent
-                    )
+                    Modifier
                 }
             )
             .clickable(

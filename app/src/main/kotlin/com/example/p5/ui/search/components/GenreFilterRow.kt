@@ -19,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p5.domain.model.Category
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
 
@@ -52,12 +51,6 @@ fun GenreFilterRow(
                     )
                     .clip(chipShape)
                     .background(if (isAllSelected) appColors.accent else appColors.glassFillLight)
-                    .glassBorder(
-                        shape = chipShape,
-                        strokeWidth = 1.dp,
-                        startColor = if (isAllSelected) appColors.accentLight.copy(alpha = 0.45f) else appColors.glassBorderBright.copy(alpha = 0.35f),
-                        endColor = if (isAllSelected) appColors.accentDark.copy(alpha = 0.2f) else appColors.glassBorderSubtle
-                    )
                     .clickable(
                         interactionSource = interactionSource,
                         indication = null
@@ -88,12 +81,6 @@ fun GenreFilterRow(
                     )
                     .clip(chipShape)
                     .background(if (isSelected) appColors.accent else appColors.glassFillLight)
-                    .glassBorder(
-                        shape = chipShape,
-                        strokeWidth = 1.dp,
-                        startColor = if (isSelected) appColors.accentLight.copy(alpha = 0.45f) else appColors.glassBorderBright.copy(alpha = 0.35f),
-                        endColor = if (isSelected) appColors.accentDark.copy(alpha = 0.2f) else appColors.glassBorderSubtle
-                    )
                     .clickable(
                         interactionSource = interactionSource,
                         indication = null

@@ -42,6 +42,7 @@ import com.example.p5.domain.model.HomeSection
 import com.example.p5.domain.model.HomeSectionStyle
 import com.example.p5.domain.model.Song
 import com.example.p5.ui.common.sharedBoundsIfAvailable
+import com.example.p5.ui.components.ArtworkImage
 import com.example.p5.ui.components.glass.MiniEqualizer
 import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
@@ -162,12 +163,7 @@ fun TrendingTrackCard(
                         accentGlow = appColors.accentGlow
                     )
                 } else {
-                    Modifier.glassBorder(
-                        shape = cardShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.glassBorderBright.copy(alpha = 0.3f),
-                        endColor = appColors.glassBorderSubtle
-                    )
+                    Modifier
                 }
             )
             .clickable(
@@ -175,10 +171,9 @@ fun TrendingTrackCard(
                 indication = null
             ) { onSongClick(song) }
     ) {
-        AsyncImage(
-            model = song.thumbnailUrl,
+        ArtworkImage(
+            imageUrl = song.thumbnailUrl,
             contentDescription = song.title,
-            contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
 

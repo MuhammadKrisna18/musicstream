@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p5.R
 import com.example.p5.domain.model.Category
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
 import com.example.p5.ui.theme.CategoryCardHeight
@@ -119,12 +118,6 @@ fun GenreCategoryCard(
                         appColors.cardHigh
                     )
                 )
-            )
-            .glassBorder(
-                shape = cardShape,
-                strokeWidth = StrokeWidthBorder,
-                startColor = baseColor.copy(alpha = 0.45f),
-                endColor = appColors.glassBorderSubtle
             )
             .clickable(
                 interactionSource = interactionSource,

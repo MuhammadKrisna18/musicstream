@@ -28,9 +28,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.example.p5.R
 import com.example.p5.domain.model.Song
+import com.example.p5.ui.components.ArtworkImage
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
 
@@ -96,14 +96,13 @@ private fun RecentRotationRow(
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AsyncImage(
-            model = song.thumbnailUrl,
+        ArtworkImage(
+            imageUrl = song.thumbnailUrl,
             contentDescription = song.title,
-            contentScale = ContentScale.Crop,
+            preserveWideAspect = false,
             modifier = Modifier
                 .size(52.dp)
                 .clip(thumbShape)
-                .background(appColors.surfaceVariant)
         )
 
         Spacer(modifier = Modifier.width(12.dp))

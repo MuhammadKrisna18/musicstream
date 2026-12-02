@@ -28,8 +28,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.example.p5.R
+import com.example.p5.ui.components.ArtworkImage
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.search.FavoriteArtistItem
 import com.example.p5.ui.theme.AppTheme
@@ -93,14 +93,13 @@ private fun FavoriteArtistCircleCard(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        AsyncImage(
-            model = artist.imageUrl,
+        ArtworkImage(
+            imageUrl = artist.imageUrl,
             contentDescription = artist.name,
-            contentScale = ContentScale.Crop,
+            preserveWideAspect = false,
             modifier = Modifier
                 .size(112.dp)
                 .clip(CircleShape)
-                .background(appColors.surfaceVariant)
         )
 
         Spacer(modifier = Modifier.height(8.dp))

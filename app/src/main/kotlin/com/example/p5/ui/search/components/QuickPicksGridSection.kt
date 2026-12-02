@@ -163,12 +163,7 @@ private fun QuickPickCompactItem(
                         accentGlow = appColors.accentGlow
                     )
                 } else {
-                    Modifier.glassBorder(
-                        shape = cardShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.glassBorderBright.copy(alpha = 0.25f),
-                        endColor = appColors.glassBorderSubtle
-                    )
+                    Modifier
                 }
             )
             .clickable(

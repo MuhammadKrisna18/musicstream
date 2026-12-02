@@ -42,6 +42,7 @@ import com.example.p5.domain.model.Playlist
 import com.example.p5.domain.model.PlaylistType
 import com.example.p5.ui.common.sharedBoundsIfAvailable
 import com.example.p5.ui.common.sharedElementIfAvailable
+import com.example.p5.ui.components.ArtworkImage
 import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
@@ -93,12 +94,7 @@ fun PlaylistCard(
                         accentGlow = appColors.accentGlow
                     )
                 } else {
-                    Modifier.glassBorder(
-                        shape = cardShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.glassBorderBright.copy(alpha = 0.3f),
-                        endColor = appColors.glassBorderSubtle
-                    )
+                    Modifier
                 }
             )
             .clickable(
@@ -107,10 +103,9 @@ fun PlaylistCard(
             ) { onPlaylistClick(playlist) }
     ) {
         if (playlist.thumbnailUrl.isNotBlank()) {
-            AsyncImage(
-                model = playlist.thumbnailUrl,
+            ArtworkImage(
+                imageUrl = playlist.thumbnailUrl,
                 contentDescription = playlist.title,
-                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
