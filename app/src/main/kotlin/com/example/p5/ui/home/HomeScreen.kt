@@ -29,13 +29,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.p5.R
+import com.example.p5.domain.model.HomeSection
 import com.example.p5.domain.model.HomeSectionStyle
 import com.example.p5.domain.model.PlayerState
 import com.example.p5.domain.model.Song
 import com.example.p5.ui.common.LocalNavAnimatedVisibilityScope
 import com.example.p5.ui.common.LocalSharedTransitionScope
+import com.example.p5.ui.home.components.FavoriteArtistsSection
+import com.example.p5.ui.home.components.RecentRotationSection
+import com.example.p5.ui.home.components.SpotifyQuickAccessGrid
 import com.example.p5.ui.search.SearchViewModel
-import com.example.p5.ui.search.components.EditorialHeroCarousel
 import com.example.p5.ui.search.components.GenreFilterRow
 import com.example.p5.ui.search.components.HomeTrackSection
 import com.example.p5.ui.search.components.PlaylistDetailContent
@@ -60,7 +63,9 @@ fun HomeScreen(
     onMoreOptionsClick: (Song) -> Unit = {}
 ) {
     val homeSections by searchViewModel.homeSections.collectAsStateWithLifecycle()
-    val heroSpotlightTracks by searchViewModel.heroSpotlightTracks.collectAsStateWithLifecycle()
+    val quickAccessSongs by searchViewModel.quickAccessSongs.collectAsStateWithLifecycle()
+    val recentSongs by searchViewModel.recentSongs.collectAsStateWithLifecycle()
+    val favoriteArtists by searchViewModel.favoriteArtists.collectAsStateWithLifecycle()
     val categories by searchViewModel.categories.collectAsStateWithLifecycle()
     val selectedGenre by searchViewModel.selectedGenre.collectAsStateWithLifecycle()
     val selectedSection by searchViewModel.selectedSection.collectAsStateWithLifecycle()
@@ -155,13 +160,43 @@ fun HomeScreen(
                                 }
                             }
 
-                            if (selectedGenre == null && heroSpotlightTracks.isNotEmpty()) {
-                                item(key = "home_editorial_hero") {
-                                    EditorialHeroCarousel(
-                                        songs = heroSpotlightTracks,
-                                        isPlaying = playerState.isPlaying,
+                            if (selectedGenre == null && quickAccessSongs.isNotEmpty()) {
+                                item(key = "home_spotify_quick_access") {
+                                    SpotifyQuickAccessGrid(
+                                        songs = quickAccessSongs,
                                         currentSongId = playerState.currentSong?.id,
                                         onPlayQueue = onPlayQueue
+                                    )
+                                }
+                            }
+
+                            if (selectedGenre == null && recentSongs.isNotEmpty()) {
+                                item(key = "home_recent_rotation") {
+                                    RecentRotationSection(
+                                        songs = recentSongs,
+                                        currentSongId = playerState.currentSong?.id,
+                                        onPlayQueue = onPlayQueue,
+                                        onMoreOptionsClick = onMoreOptionsClick
+                                    )
+                                }
+                            }
+
+                            if (selectedGenre == null && favoriteArtists.isNotEmpty()) {
+                                item(key = "home_favorite_artists") {
+                                    FavoriteArtistsSection(
+                                        artists = favoriteArtists,
+                                        onArtistClick = { artist ->
+                                            searchViewModel.openSectionDetail(
+                                                HomeSection(
+                                                    id = "artist_${artist.name.hashCode()}",
+                                                    title = artist.name,
+                                                    subtitle = "Koleksi lagu ${artist.name}",
+                                                    query = "${artist.name} hits",
+                                                    tracks = artist.songs,
+                                                    style = HomeSectionStyle.STANDARD_CARDS
+                                                )
+                                            )
+                                        }
                                     )
                                 }
                             }

@@ -27,6 +27,8 @@
     <string name="search_empty_message">Lagu tidak ditemukan untuk \"%1$s\"</string>
     <string name="action_retry">Coba Lagi</string>
     <string name="home_offline_error_message">Gagal memuat beranda. Periksa koneksi internet Anda lalu coba lagi.</string>
+    <string name="home_recent_rotation_title">Baru Saja Diputar</string>
+    <string name="home_favorite_artists_title">Artis Favoritmu</string>
 
     <string name="mini_player_next_desc">Berikutnya</string>
 

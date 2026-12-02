@@ -103,6 +103,20 @@ class SearchViewModel(
             initialValue = emptyList()
         )
 
+    val recentSongs: StateFlow<List<Song>> = historyRepository.getRecentlyPlayed(10)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+    private val topPlayedSongs: StateFlow<List<Song>> = historyRepository.getTopPlayedSongs(8)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
     private val _rawHomeSections = MutableStateFlow<List<HomeSection>>(emptyList())
     private val _artistRecommendationSections = MutableStateFlow<List<HomeSection>>(emptyList())
     private val _selectedGenre = MutableStateFlow<Category?>(null)
@@ -137,6 +151,40 @@ class SearchViewModel(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
+
+    val quickAccessSongs: StateFlow<List<Song>> = combine(
+        topPlayedSongs,
+        recentSongs,
+        _rawHomeSections
+    ) { top, recent, raw ->
+        HomeFeedBuilder.buildQuickAccessSongs(
+            topSongs = top,
+            recentSongs = recent,
+            fallbackSections = raw,
+            maxCount = 8
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
+    )
+
+    val favoriteArtists: StateFlow<List<FavoriteArtistItem>> = combine(
+        _artistRecommendationSections,
+        recentSongs,
+        _rawHomeSections
+    ) { artistSecs, recent, raw ->
+        HomeFeedBuilder.buildFavoriteArtists(
+            artistSections = artistSecs,
+            recentSongs = recent,
+            fallbackSections = raw,
+            maxCount = 8
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
+    )
 
     private val _categories = MutableStateFlow<List<Category>>(HomeGenreConfig.CATEGORIES)
     val categories: StateFlow<List<Category>> = _categories.asStateFlow()

@@ -5,6 +5,12 @@ import com.example.p5.domain.model.HomeSection
 import com.example.p5.domain.model.HomeSectionStyle
 import com.example.p5.domain.model.Song
 
+data class FavoriteArtistItem(
+    val name: String,
+    val imageUrl: String,
+    val songs: List<Song>
+)
+
 object HomeFeedBuilder {
 
     fun combineHomeSections(
@@ -65,12 +71,71 @@ object HomeFeedBuilder {
         if (songs.isEmpty()) return null
         return HomeSection(
             id = "recommended_${artist.hashCode()}",
-            title = "Spesial Untukmu: $artist",
-            subtitle = "Koleksi lagu pilihan berdasarkan artis favoritmu",
+            title = "Serupa dengan $artist",
+            subtitle = "Berdasarkan lagu yang sering kamu dengarkan",
             query = "$artist hits",
             tracks = songs.take(12),
             style = HomeSectionStyle.STANDARD_CARDS
         )
+    }
+
+    fun buildQuickAccessSongs(
+        topSongs: List<Song>,
+        recentSongs: List<Song>,
+        fallbackSections: List<HomeSection>,
+        maxCount: Int = 8
+    ): List<Song> {
+        if (maxCount <= 0) return emptyList()
+        val result = mutableListOf<Song>()
+        val seenIds = mutableSetOf<String>()
+
+        fun appendFrom(source: List<Song>) {
+            for (song in source) {
+                if (result.size >= maxCount) return
+                if (seenIds.add(song.id)) {
+                    result.add(song)
+                }
+            }
+        }
+
+        appendFrom(topSongs)
+        appendFrom(recentSongs)
+        for (section in fallbackSections) {
+            if (result.size >= maxCount) break
+            appendFrom(section.tracks)
+        }
+        return result
+    }
+
+    fun buildFavoriteArtists(
+        artistSections: List<HomeSection>,
+        recentSongs: List<Song>,
+        fallbackSections: List<HomeSection>,
+        maxCount: Int = 8
+    ): List<FavoriteArtistItem> {
+        if (maxCount <= 0) return emptyList()
+        val allCandidateSongs = artistSections.flatMap { it.tracks } +
+            recentSongs +
+            fallbackSections.flatMap { it.tracks }
+
+        val grouped = linkedMapOf<String, MutableList<Song>>()
+        for (song in allCandidateSongs) {
+            val artistName = song.artist.trim()
+            if (artistName.isBlank() || artistName.equals("YouTube Music", ignoreCase = true)) {
+                continue
+            }
+            val key = artistName.lowercase()
+            grouped.getOrPut(key) { mutableListOf() }.add(song)
+        }
+
+        return grouped.values.take(maxCount).map { songs ->
+            val primary = songs.first()
+            FavoriteArtistItem(
+                name = primary.artist.trim(),
+                imageUrl = primary.thumbnailUrl,
+                songs = songs.distinctBy { it.id }
+            )
+        }
     }
 
     fun buildTrendingFallbackSections(songs: List<Song>): List<HomeSection> {

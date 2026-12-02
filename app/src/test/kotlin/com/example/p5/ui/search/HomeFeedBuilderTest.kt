@@ -80,4 +80,43 @@ class HomeFeedBuilderTest {
         val artists = spotlight.map { it.artist }.distinct()
         assertTrue(artists.size >= 2)
     }
+
+    @Test
+    fun buildQuickAccessSongs_prioritizesTopAndRecentThenFallsBack() {
+        val top = listOf(createSong("t1", "Artist A"))
+        val recent = listOf(createSong("r1", "Artist B"), createSong("t1", "Artist A"))
+        val fallback = listOf(
+            createSection("pop", listOf(createSong("f1", "Artist C"), createSong("f2", "Artist D")))
+        )
+
+        val result = HomeFeedBuilder.buildQuickAccessSongs(
+            topSongs = top,
+            recentSongs = recent,
+            fallbackSections = fallback,
+            maxCount = 4
+        )
+
+        assertEquals(listOf("t1", "r1", "f1", "f2"), result.map { it.id })
+    }
+
+    @Test
+    fun buildFavoriteArtists_extractsDistinctArtistsIgnoringGenericLabels() {
+        val recent = listOf(
+            createSong("1", "Denny Caknan"),
+            createSong("2", "YouTube Music"),
+            createSong("3", "Raim Laode")
+        )
+        val fallback = listOf(
+            createSection("pop", listOf(createSong("4", "Denny Caknan"), createSong("5", "Idgitaf")))
+        )
+
+        val result = HomeFeedBuilder.buildFavoriteArtists(
+            artistSections = emptyList(),
+            recentSongs = recent,
+            fallbackSections = fallback,
+            maxCount = 5
+        )
+
+        assertEquals(listOf("Denny Caknan", "Raim Laode", "Idgitaf"), result.map { it.name })
+    }
 }
