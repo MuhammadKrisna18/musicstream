@@ -49,7 +49,7 @@ class InnerTubeSessionManager(
         }
     }
 
-    fun buildSearchPayload(query: String): JSONObject {
+    fun buildSearchPayload(query: String, params: String? = null): JSONObject {
         refreshSessionDataIfNeeded()
         return JSONObject().apply {
             put("context", JSONObject().apply {
@@ -62,6 +62,9 @@ class InnerTubeSessionManager(
                 })
             })
             put("query", query)
+            if (!params.isNullOrBlank()) {
+                put("params", params)
+            }
         }
     }
 

@@ -3,6 +3,8 @@ package com.example.p5.data.remote
 import com.example.p5.data.config.MusicConfig
 import com.example.p5.data.remote.innertube.InnerTubeParser
 import com.example.p5.data.remote.innertube.InnerTubeSessionManager
+import com.example.p5.data.remote.innertube.MusicFilterHelper
+import com.example.p5.data.remote.innertube.SearchPayload
 import com.example.p5.domain.model.ArtistProfile
 import com.example.p5.domain.model.AudioStream
 import com.example.p5.domain.model.Playlist
@@ -30,11 +32,25 @@ class YouTubeNativeDataSource(
         searchWithPlaylists(query, limit).first
     }
 
+    suspend fun searchOfficialSongs(query: String, limit: Int = 20): List<Song> = withContext(ioDispatcher) {
+        val payload = sessionManager.buildSearchPayload(query, MusicConfig.YOUTUBE_MUSIC_SONGS_PARAMS)
+        val searchPayload = executeSearchRequest(MusicConfig.YOUTUBE_MUSIC_SEARCH_URL, payload, limit)
+        searchPayload.songs.filter { MusicFilterHelper.isOfficialHomeTrack(it) }
+    }
+
     suspend fun searchWithPlaylists(query: String, limit: Int = 20): Pair<List<Song>, List<Playlist>> = withContext(ioDispatcher) {
         val payload = sessionManager.buildSearchPayload(query)
+        val searchPayload = executeSearchRequest(MusicConfig.YOUTUBE_SEARCH_URL, payload, limit)
+        Pair(searchPayload.songs, searchPayload.playlists)
+    }
 
+    private fun executeSearchRequest(
+        url: String,
+        payload: org.json.JSONObject,
+        limit: Int
+    ): SearchPayload {
         val request = Request.Builder()
-            .url(MusicConfig.YOUTUBE_SEARCH_URL)
+            .url(url)
             .post(payload.toString().toRequestBody(jsonMediaType))
             .addHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36")
             .addHeader("Origin", MusicConfig.YOUTUBE_MUSIC_ORIGIN)
@@ -49,8 +65,7 @@ class YouTubeNativeDataSource(
         }
 
         val jsonString = response.body?.string() ?: throw IOException("Empty search response")
-        val searchPayload = parser.parseSearchPayload(jsonString, limit)
-        Pair(searchPayload.songs, searchPayload.playlists)
+        return parser.parseSearchPayload(jsonString, limit)
     }
 
     suspend fun searchPlaylists(query: String, limit: Int = 5): List<Playlist> {

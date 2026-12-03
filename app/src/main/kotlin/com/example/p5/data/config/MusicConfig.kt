@@ -5,6 +5,8 @@ object MusicConfig {
     const val DEFAULT_STS = 20751
 
     const val YOUTUBE_SEARCH_URL = "https://www.youtube.com/youtubei/v1/search"
+    const val YOUTUBE_MUSIC_SEARCH_URL = "https://music.youtube.com/youtubei/v1/search"
+    const val YOUTUBE_MUSIC_SONGS_PARAMS = "EgWKAQIIAWoMEAMQBBAJEAoQBRAV"
     const val YOUTUBE_PLAYER_URL = "https://www.youtube.com/youtubei/v1/player"
     const val YOUTUBE_BROWSE_URL = "https://music.youtube.com/youtubei/v1/browse"
     const val YOUTUBE_BASE_ORIGIN = "https://www.youtube.com"

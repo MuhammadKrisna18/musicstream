@@ -9,7 +9,6 @@ import com.example.p5.domain.model.HomeGenre
 import com.example.p5.domain.model.HomeGenreConfig
 import com.example.p5.domain.model.HomeSection
 import com.example.p5.domain.model.HomeSectionStyle
-import com.example.p5.domain.model.Playlist
 import com.example.p5.domain.model.Song
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -27,15 +26,19 @@ class HomeFeedCurator(
             cachedHomeFeed?.let { return it }
         }
 
-        val results = coroutineScope {
-            HomeGenreConfig.ALL.map { genre ->
+        val (sections, playlists) = coroutineScope {
+            val sectionDeferreds = HomeGenreConfig.ALL.map { genre ->
                 async { fetchCuratedGenreSection(genre, randomize = refresh) }
-            }.awaitAll()
+            }
+            val playlistDeferred = async {
+                runCatching {
+                    youTubeDataSource.searchPlaylists(HomeGenreConfig.POP.query, limit = 10)
+                }.getOrNull().orEmpty()
+            }
+            Pair(sectionDeferreds.awaitAll().filterNotNull(), playlistDeferred.await())
         }
 
-        val sections = results.mapNotNull { it.first }
-        val playlists = results
-            .flatMap { it.second }
+        val cleanPlaylists = playlists
             .filter { !MusicFilterHelper.isExcludedPlaylist(it.title) }
             .distinctBy { it.id }
             .take(10)
@@ -44,7 +47,7 @@ class HomeFeedCurator(
             sections = sections,
             moodTags = emptyList(),
             categories = HomeGenreConfig.CATEGORIES,
-            playlists = playlists
+            playlists = cleanPlaylists
         )
 
         if (sections.isNotEmpty()) {
@@ -61,9 +64,9 @@ class HomeFeedCurator(
 
         val homeGenre = HomeGenreConfig.findById(category.id) ?: HomeGenreConfig.findByTitle(category.title)
         val query = homeGenre?.query ?: category.query.ifBlank { "Lagu ${category.title}" }
-        val songs = youTubeDataSource.search(query, limit = 20)
+        val songs = fetchOfficialWithFallback(query, limit = 20)
         val cleanSongs = MusicFilterHelper.deduplicateSongs(
-            songs.filter { MusicFilterHelper.isValidMusicTrack(it) }
+            songs.filter { MusicFilterHelper.isOfficialHomeTrack(it) }
         )
 
         val sections = if (cleanSongs.isNotEmpty()) {
@@ -107,21 +110,18 @@ class HomeFeedCurator(
     private suspend fun fetchCuratedGenreSection(
         genre: HomeGenre,
         randomize: Boolean
-    ): Pair<HomeSection?, List<Playlist>> {
-        val payload = runCatching {
-            youTubeDataSource.searchWithPlaylists(genre.query, limit = 12)
-        }.getOrNull() ?: return Pair(null, emptyList())
-
+    ): HomeSection? {
+        val songs = fetchOfficialWithFallback(genre.query, limit = 12)
         val validTracks = MusicFilterHelper.deduplicateSongs(
-            payload.first.filter { MusicFilterHelper.isValidMusicTrack(it) }
+            songs.filter { MusicFilterHelper.isOfficialHomeTrack(it) }
         )
 
         if (validTracks.isEmpty()) {
-            return Pair(null, payload.second)
+            return null
         }
 
         val finalTracks = if (randomize) validTracks.shuffled() else validTracks
-        val section = HomeSection(
+        return HomeSection(
             id = "home_genre_${genre.id}",
             title = genre.title,
             subtitle = genre.subtitle,
@@ -129,7 +129,20 @@ class HomeFeedCurator(
             tracks = finalTracks,
             style = resolveSectionStyle(genre)
         )
-        return Pair(section, payload.second)
+    }
+
+    private suspend fun fetchOfficialWithFallback(query: String, limit: Int): List<Song> {
+        val officialSongs = runCatching {
+            youTubeDataSource.searchOfficialSongs(query, limit)
+        }.getOrNull().orEmpty()
+
+        if (officialSongs.isNotEmpty()) {
+            return officialSongs
+        }
+
+        return runCatching {
+            youTubeDataSource.search(query, limit)
+        }.getOrNull().orEmpty()
     }
 
     private fun resolveSectionStyle(genre: HomeGenre): HomeSectionStyle {
