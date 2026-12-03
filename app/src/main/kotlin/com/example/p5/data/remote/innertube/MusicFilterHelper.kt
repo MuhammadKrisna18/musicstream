@@ -30,6 +30,18 @@ object MusicFilterHelper {
         "playlist", "kompilasi", "kumpulan", "full album", "charts", "records compilation"
     )
 
+    private val unofficialHomeKeywords = listOf(
+        "cover", "karaoke", "sped up", "speed up", "slowed", "reverb",
+        "8d audio", "8d ", "bass boosted", "jedag jedug", "jedag-jedug",
+        "nightcore", "reaction", "lirik video", "lyric video", "fanmade",
+        "fan made", "parodi", "parody", "instrumental", "minus one",
+        "tutorial", "chord", "kunci gitar", "ringtone", "fancam", "soundcheck"
+    )
+
+    private val unofficialHomeArtistKeywords = listOf(
+        "karaoke", "cover", "lyrics", "lirik", "nightcore", "8d", "sped up", "slowed"
+    )
+
     private val noiseRegex = Regex(
         "(?i)\\[.*?(official|video|lirik|lyric|audio|clip|hd|hq|mv|remix).*?\\]|\\(.*?((official|video|lirik|lyric|audio|clip|hd|hq|mv).*?)\\)|\\|.*$|•.*$"
     )
@@ -67,6 +79,25 @@ object MusicFilterHelper {
         }
 
         if (compilationArtistKeywords.any { lowerArtist.contains(it) }) {
+            return false
+        }
+
+        return true
+    }
+
+    fun isOfficialHomeTrack(song: Song): Boolean {
+        if (!isValidMusicTrack(song)) {
+            return false
+        }
+
+        val lowerTitle = song.title.lowercase(Locale.ROOT)
+        val lowerArtist = song.artist.lowercase(Locale.ROOT)
+
+        if (unofficialHomeKeywords.any { lowerTitle.contains(it) }) {
+            return false
+        }
+
+        if (unofficialHomeArtistKeywords.any { lowerArtist.contains(it) }) {
             return false
         }
 

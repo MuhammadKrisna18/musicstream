@@ -26,7 +26,7 @@ object HomeGenreConfig {
         id = "pop",
         title = "Pop",
         subtitle = "Hits lagu pop terbaik dan terpopuler",
-        query = "top pop indonesia official music video singles",
+        query = "pop indonesia hits",
         startColor = "#8B5CF6",
         endColor = "#6D28D9"
     )
@@ -35,7 +35,7 @@ object HomeGenreConfig {
         id = "indie_pop",
         title = "Indie Pop",
         subtitle = "Melodi indie senja dan rilisan syahdu",
-        query = "indie pop indonesia official music video",
+        query = "indie pop indonesia",
         startColor = "#A855F7",
         endColor = "#7C3AED"
     )
@@ -44,7 +44,7 @@ object HomeGenreConfig {
         id = "koplo",
         title = "Koplo",
         subtitle = "Irama kendang koplo kekinian terpopuler",
-        query = "koplo terbaru official music video",
+        query = "dangdut koplo jawa",
         startColor = "#EC4899",
         endColor = "#BE185D"
     )
@@ -53,7 +53,7 @@ object HomeGenreConfig {
         id = "dangdut",
         title = "Dangdut",
         subtitle = "Dangdut hits pilihan dan lagu viral",
-        query = "dangdut terbaru official music video",
+        query = "dangdut indonesia hits",
         startColor = "#F59E0B",
         endColor = "#B45309"
     )
@@ -62,7 +62,7 @@ object HomeGenreConfig {
         id = "rnb",
         title = "R&B",
         subtitle = "Groove R&B dan alunan soul berkelas",
-        query = "r&b soul indonesia official singles",
+        query = "r&b soul indonesia",
         startColor = "#3B82F6",
         endColor = "#1D4ED8"
     )
@@ -71,7 +71,7 @@ object HomeGenreConfig {
         id = "jazz",
         title = "Jazz",
         subtitle = "Alunan jazz santai dan harmoni indah",
-        query = "jazz indonesia official music video singles",
+        query = "jazz indonesia",
         startColor = "#10B981",
         endColor = "#047857"
     )
@@ -80,7 +80,7 @@ object HomeGenreConfig {
         id = "acoustic",
         title = "Acoustic",
         subtitle = "Petikan gitar akustik hangat dan menenangkan",
-        query = "akustik pop indonesia official music video",
+        query = "akustik pop indonesia",
         startColor = "#F97316",
         endColor = "#C2410C"
     )
@@ -89,7 +89,7 @@ object HomeGenreConfig {
         id = "keroncong",
         title = "Keroncong",
         subtitle = "Harmoni langgam keroncong modern dan klasik",
-        query = "keroncong modern official music video",
+        query = "keroncong modern",
         startColor = "#14B8A6",
         endColor = "#0F766E"
     )

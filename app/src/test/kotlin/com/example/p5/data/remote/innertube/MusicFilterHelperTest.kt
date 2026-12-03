@@ -93,4 +93,22 @@ class MusicFilterHelperTest {
         assertEquals("s2", deduplicated[1].id)
         assertEquals("s5", deduplicated[2].id)
     }
+
+    @Test
+    fun isOfficialHomeTrack_acceptsOfficialSongAndRejectsUnofficialNoise() {
+        val official = createSong("1", "Hati-Hati di Jalan", "Tulus", 242)
+        assertTrue(MusicFilterHelper.isOfficialHomeTrack(official))
+
+        val cover = createSong("2", "Hati-Hati di Jalan (Acoustic Cover)", "Random Channel", 210)
+        assertFalse(MusicFilterHelper.isOfficialHomeTrack(cover))
+
+        val karaoke = createSong("3", "Komang Karaoke Minus One", "Karaoke ID", 220)
+        assertFalse(MusicFilterHelper.isOfficialHomeTrack(karaoke))
+
+        val spedUp = createSong("4", "Sial (Sped Up + Reverb)", "Sped Up Vibes", 180)
+        assertFalse(MusicFilterHelper.isOfficialHomeTrack(spedUp))
+
+        val jedag = createSong("5", "Cinta Jedag Jedug Bass Boosted", "DJ Random", 200)
+        assertFalse(MusicFilterHelper.isOfficialHomeTrack(jedag))
+    }
 }
