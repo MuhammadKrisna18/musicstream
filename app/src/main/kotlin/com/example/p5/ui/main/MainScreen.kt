@@ -214,6 +214,7 @@ fun MainScreen(
                     onTogglePlayPause = playerViewModel::togglePlayPause,
                     onOpenFullPlayer = { isFullPlayerVisible = true },
                     onSkipNext = playerViewModel::playNext,
+                    onClose = playerViewModel::stop,
                     accentColor = miniPlayerPalette.accent
                 )
 

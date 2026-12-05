@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
@@ -81,7 +82,8 @@ fun MiniPlayer(
     onOpenFullPlayer: () -> Unit,
     modifier: Modifier = Modifier,
     accentColor: Color = AppTheme.colors.accent,
-    onSkipNext: () -> Unit = {}
+    onSkipNext: () -> Unit = {},
+    onClose: () -> Unit = {}
 ) {
     val appColors = AppTheme.colors
     val currentSong = playerState.currentSong
@@ -245,6 +247,18 @@ fun MiniPlayer(
                             contentDescription = stringResource(R.string.mini_player_next_desc),
                             tint = if (playerState.hasNext) appColors.textPrimary else appColors.textMuted,
                             modifier = Modifier.size(IconSizeStandard)
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onClose,
+                        modifier = Modifier.size(ActionButtonSizeSm)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = stringResource(R.string.mini_player_close_desc),
+                            tint = appColors.textSecondary,
+                            modifier = Modifier.size(18.dp)
                         )
                     }
                 }

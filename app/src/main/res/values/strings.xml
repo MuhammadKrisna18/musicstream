@@ -31,6 +31,7 @@
     <string name="home_favorite_artists_title">Artis Favoritmu</string>
 
     <string name="mini_player_next_desc">Berikutnya</string>
+    <string name="mini_player_close_desc">Tutup Pemutar</string>
 
     <string name="library_title">Koleksi Saya</string>
     <string name="library_subtitle_favorites">%1$d lagu disukai</string>

@@ -31,6 +31,7 @@
     <string name="home_favorite_artists_title">Your favorite artists</string>
 
     <string name="mini_player_next_desc">Next</string>
+    <string name="mini_player_close_desc">Close player</string>
 
     <string name="library_title">My Library</string>
     <string name="library_subtitle_favorites">%1$d favorite songs</string>
