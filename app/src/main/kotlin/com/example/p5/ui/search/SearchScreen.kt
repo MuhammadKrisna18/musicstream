@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.p5.domain.model.PlayerState
+import com.example.p5.domain.model.SearchDiscoveryConfig
 import com.example.p5.domain.model.Song
 import com.example.p5.ui.common.LocalNavAnimatedVisibilityScope
 import com.example.p5.ui.common.LocalSharedTransitionScope
@@ -40,6 +41,7 @@ import com.example.p5.ui.search.components.SearchEmptyState
 import com.example.p5.ui.search.components.SearchErrorState
 import com.example.p5.ui.search.components.SearchHistorySection
 import com.example.p5.ui.search.components.SearchResultsContent
+import com.example.p5.ui.search.components.TrendingSearchesSection
 import com.example.p5.ui.theme.AppTheme
 import com.example.p5.ui.theme.bottomScrollPaddingWithInsets
 
@@ -57,7 +59,6 @@ fun SearchScreen(
     val query by searchViewModel.query.collectAsStateWithLifecycle()
     val uiState by searchViewModel.uiState.collectAsStateWithLifecycle()
     val searchHistory by searchViewModel.searchHistory.collectAsStateWithLifecycle()
-    val categories by searchViewModel.categories.collectAsStateWithLifecycle()
     val searchFilter by searchViewModel.searchFilter.collectAsStateWithLifecycle()
     val selectedPlaylist by searchViewModel.selectedPlaylist.collectAsStateWithLifecycle()
     val selectedPlaylistTracks by searchViewModel.selectedPlaylistTracks.collectAsStateWithLifecycle()
@@ -138,18 +139,26 @@ fun SearchScreen(
                                         }
                                     }
 
-                                    if (categories.isNotEmpty()) {
-                                        item(key = "category_grid_section") {
-                                            CategoryGridSection(
-                                                categories = categories,
-                                                onCategoryClick = { category ->
-                                                    focusManager.clearFocus()
-                                                    searchViewModel.searchCategory(
-                                                        category.query.ifBlank { category.title }
-                                                    )
-                                                }
-                                            )
-                                        }
+                                    item(key = "trending_searches_section") {
+                                        TrendingSearchesSection(
+                                            terms = SearchDiscoveryConfig.TRENDING_TERMS,
+                                            onSelectTerm = { term ->
+                                                focusManager.clearFocus()
+                                                searchViewModel.selectHistoryQuery(term)
+                                            }
+                                        )
+                                    }
+
+                                    item(key = "category_grid_section") {
+                                        CategoryGridSection(
+                                            categories = SearchDiscoveryConfig.ALL_SEARCH_CATEGORIES,
+                                            onCategoryClick = { category ->
+                                                focusManager.clearFocus()
+                                                searchViewModel.searchCategory(
+                                                    category.query.ifBlank { category.title }
+                                                )
+                                            }
+                                        )
                                     }
                                 }
                             }

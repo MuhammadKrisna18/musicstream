@@ -79,6 +79,19 @@ fun SearchResultsContent(
 
         when (searchFilter) {
             SearchFilter.ALL -> {
+                val topSong = songs.firstOrNull()
+                if (topSong != null) {
+                    item(key = "search_top_result_${topSong.id}") {
+                        TopResultCard(
+                            song = topSong,
+                            isSelected = playerState.currentSong?.id == topSong.id,
+                            isPlaying = playerState.isPlaying,
+                            onClick = { onSongSelected(topSong, songs, 0) },
+                            modifier = Modifier.padding(bottom = 10.dp)
+                        )
+                    }
+                }
+
                 if (playlists.isNotEmpty()) {
                     item(key = "search_playlists_row") {
                         PlaylistRowSection(
@@ -91,16 +104,18 @@ fun SearchResultsContent(
                     }
                 }
 
+                val remainingSongs = if (songs.size > 1) songs.drop(1) else emptyList()
                 itemsIndexed(
-                    items = songs,
+                    items = remainingSongs,
                     key = { _, item -> item.id }
                 ) { index, song ->
+                    val actualIndex = index + 1
                     val isSelected = playerState.currentSong?.id == song.id
                     SongItem(
                         song = song,
                         isPlaying = playerState.isPlaying,
                         isSelected = isSelected,
-                        onClick = { onSongSelected(song, songs, index) },
+                        onClick = { onSongSelected(song, songs, actualIndex) },
                         onMoreOptionsClick = onMoreOptionsClick
                     )
                 }

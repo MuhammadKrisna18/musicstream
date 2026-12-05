@@ -28,7 +28,8 @@ object HomeGenreConfig {
         subtitle = "Hits lagu pop terbaik dan terpopuler",
         query = "pop indonesia hits",
         startColor = "#8B5CF6",
-        endColor = "#6D28D9"
+        endColor = "#6D28D9",
+        icon = "music_note"
     )
 
     val INDIE_POP = HomeGenre(
@@ -37,7 +38,8 @@ object HomeGenreConfig {
         subtitle = "Melodi indie senja dan rilisan syahdu",
         query = "indie pop indonesia",
         startColor = "#A855F7",
-        endColor = "#7C3AED"
+        endColor = "#7C3AED",
+        icon = "headphones"
     )
 
     val KOPLO = HomeGenre(
@@ -46,7 +48,8 @@ object HomeGenreConfig {
         subtitle = "Irama kendang koplo kekinian terpopuler",
         query = "dangdut koplo jawa",
         startColor = "#EC4899",
-        endColor = "#BE185D"
+        endColor = "#BE185D",
+        icon = "fire"
     )
 
     val DANGDUT = HomeGenre(
@@ -55,7 +58,8 @@ object HomeGenreConfig {
         subtitle = "Dangdut hits pilihan dan lagu viral",
         query = "dangdut indonesia hits",
         startColor = "#F59E0B",
-        endColor = "#B45309"
+        endColor = "#B45309",
+        icon = "graphic_eq"
     )
 
     val RNB = HomeGenre(
@@ -64,7 +68,8 @@ object HomeGenreConfig {
         subtitle = "Groove R&B dan alunan soul berkelas",
         query = "r&b soul indonesia",
         startColor = "#3B82F6",
-        endColor = "#1D4ED8"
+        endColor = "#1D4ED8",
+        icon = "nightlife"
     )
 
     val JAZZ = HomeGenre(
@@ -73,7 +78,8 @@ object HomeGenreConfig {
         subtitle = "Alunan jazz santai dan harmoni indah",
         query = "jazz indonesia",
         startColor = "#10B981",
-        endColor = "#047857"
+        endColor = "#047857",
+        icon = "jazz"
     )
 
     val ACOUSTIC = HomeGenre(
@@ -82,7 +88,8 @@ object HomeGenreConfig {
         subtitle = "Petikan gitar akustik hangat dan menenangkan",
         query = "akustik pop indonesia",
         startColor = "#F97316",
-        endColor = "#C2410C"
+        endColor = "#C2410C",
+        icon = "library_music"
     )
 
     val KERONCONG = HomeGenre(
@@ -91,7 +98,8 @@ object HomeGenreConfig {
         subtitle = "Harmoni langgam keroncong modern dan klasik",
         query = "keroncong modern",
         startColor = "#14B8A6",
-        endColor = "#0F766E"
+        endColor = "#0F766E",
+        icon = "bolt"
     )
 
     val ALL: List<HomeGenre> = listOf(

@@ -24,6 +24,9 @@
     <string name="action_pause">Jeda</string>
     <string name="section_see_all">Lihat Semua</string>
     <string name="categories_title">Jelajahi Genre Musik</string>
+    <string name="search_trending_title">Sedang Ramai Dicari</string>
+    <string name="search_top_result_title">Hasil Teratas</string>
+    <string name="search_top_result_song_badge">Lagu</string>
     <string name="search_empty_message">Lagu tidak ditemukan untuk \"%1$s\"</string>
     <string name="action_retry">Coba Lagi</string>
     <string name="home_offline_error_message">Gagal memuat beranda. Periksa koneksi internet Anda lalu coba lagi.</string>
