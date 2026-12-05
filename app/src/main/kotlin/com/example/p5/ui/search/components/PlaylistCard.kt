@@ -76,104 +76,67 @@ fun PlaylistCard(
         PlaylistType.RANDOM -> Color(0xFFFBBF24)
     }
 
-    Box(
+    Column(
         modifier = modifier
             .width(ArtworkCardWidth)
-            .height(ArtworkCardHeight)
             .sharedElementIfAvailable(key = "playlist_artwork_${playlist.id}")
             .pressedScale(targetScale = ScalePressedCard, interactionSource = interactionSource)
-            .clip(cardShape)
-            .background(appColors.card)
-            .then(
-                if (isSelected) {
-                    Modifier.glassBorder(
-                        shape = cardShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.accent.copy(alpha = 0.5f),
-                        endColor = appColors.glassBorderSubtle,
-                        accentGlow = appColors.accentGlow
-                    )
-                } else {
-                    Modifier
-                }
-            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null
             ) { onPlaylistClick(playlist) }
     ) {
-        if (playlist.thumbnailUrl.isNotBlank()) {
-            ArtworkImage(
-                imageUrl = playlist.thumbnailUrl,
-                contentDescription = playlist.title,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-            val placeholderBrush = when (playlist.type) {
-                PlaylistType.GENRE -> Brush.linearGradient(
-                    listOf(Color(0xFF0F766E), Color(0xFF042F2E))
-                )
-                PlaylistType.ARTIST -> Brush.linearGradient(
-                    listOf(Color(0xFF6D28D9), Color(0xFF1E1B4B))
-                )
-                PlaylistType.RANDOM -> Brush.linearGradient(
-                    listOf(Color(0xFFD97706), Color(0xFF451A03))
-                )
-            }
-            val placeholderIcon = when (playlist.type) {
-                PlaylistType.GENRE -> Icons.AutoMirrored.Rounded.QueueMusic
-                PlaylistType.ARTIST -> Icons.Rounded.Person
-                PlaylistType.RANDOM -> Icons.Rounded.Shuffle
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(placeholderBrush),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = placeholderIcon,
-                    contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.28f),
-                    modifier = Modifier.size(52.dp)
-                )
-            }
-        }
-
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color.Black.copy(alpha = 0.45f),
-                            appColors.card.copy(alpha = 0.94f)
-                        ),
-                        startY = 50f
-                    )
-                )
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.TopStart)
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+                .size(ArtworkCardWidth)
+                .clip(RoundedCornerShape(10.dp))
+                .background(appColors.card)
         ) {
+            if (playlist.thumbnailUrl.isNotBlank()) {
+                ArtworkImage(
+                    imageUrl = playlist.thumbnailUrl,
+                    contentDescription = playlist.title,
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                val placeholderBrush = when (playlist.type) {
+                    PlaylistType.GENRE -> Brush.linearGradient(
+                        listOf(Color(0xFF0F766E), Color(0xFF042F2E))
+                    )
+                    PlaylistType.ARTIST -> Brush.linearGradient(
+                        listOf(Color(0xFF6D28D9), Color(0xFF1E1B4B))
+                    )
+                    PlaylistType.RANDOM -> Brush.linearGradient(
+                        listOf(Color(0xFFD97706), Color(0xFF451A03))
+                    )
+                }
+                val placeholderIcon = when (playlist.type) {
+                    PlaylistType.GENRE -> Icons.AutoMirrored.Rounded.QueueMusic
+                    PlaylistType.ARTIST -> Icons.Rounded.Person
+                    PlaylistType.RANDOM -> Icons.Rounded.Shuffle
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(placeholderBrush),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = placeholderIcon,
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.28f),
+                        modifier = Modifier.size(52.dp)
+                    )
+                }
+            }
+
             Box(
                 modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp)
                     .clip(badgeShape)
-                    .background(appColors.background.copy(alpha = 0.75f))
-                    .glassBorder(
-                        shape = badgeShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = badgeAccent.copy(alpha = 0.6f),
-                        endColor = appColors.glassBorderSubtle
-                    )
+                    .background(Color.Black.copy(alpha = 0.65f))
                     .padding(horizontal = 6.dp, vertical = 3.dp)
             ) {
                 Text(
@@ -184,71 +147,29 @@ fun PlaylistCard(
                     letterSpacing = 0.6.sp
                 )
             }
-
-            Box(
-                modifier = Modifier
-                    .size(26.dp)
-                    .clip(CircleShape)
-                    .background(appColors.glassFillLight)
-                    .glassBorder(
-                        shape = CircleShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.glassBorderBright.copy(alpha = 0.4f),
-                        endColor = appColors.glassBorderSubtle
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.PlayArrow,
-                    contentDescription = null,
-                    tint = appColors.accent,
-                    modifier = Modifier.size(15.dp)
-                )
-            }
         }
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomStart)
-                .padding(10.dp)
-        ) {
-            Text(
-                text = playlist.title,
-                color = if (isSelected) appColors.accent else appColors.textPrimary,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 17.sp,
-                maxLines = 2,
-                minLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.sharedBoundsIfAvailable(key = "playlist_title_${playlist.id}")
-            )
+        Spacer(modifier = Modifier.height(8.dp))
 
-            Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = playlist.title,
+            color = if (isSelected) appColors.accent else appColors.textPrimary,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            lineHeight = 17.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.sharedBoundsIfAvailable(key = "playlist_title_${playlist.id}")
+        )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.QueueMusic,
-                    contentDescription = null,
-                    tint = appColors.textMuted,
-                    modifier = Modifier.size(11.dp)
-                )
+        Spacer(modifier = Modifier.height(2.dp))
 
-                Spacer(modifier = Modifier.width(4.dp))
-
-                Text(
-                    text = playlist.subtitle,
-                    color = appColors.textSecondary,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-        }
+        Text(
+            text = playlist.subtitle,
+            color = appColors.textSecondary,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }

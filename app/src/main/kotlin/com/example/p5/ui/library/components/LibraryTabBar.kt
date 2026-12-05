@@ -25,7 +25,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p5.R
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
 import com.example.p5.ui.theme.CornerRadiusPill
@@ -52,13 +51,7 @@ fun LibraryTabBar(
         modifier = modifier
             .fillMaxWidth()
             .clip(tabContainerShape)
-            .background(appColors.glassFillLight)
-            .glassBorder(
-                shape = tabContainerShape,
-                strokeWidth = StrokeWidthBorder,
-                startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                endColor = appColors.glassBorderSubtle
-            )
+            .background(appColors.card)
             .padding(SpacingXs),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -92,18 +85,6 @@ fun LibraryTabBar(
                     .pressedScale(targetScale = ScalePressedCard, interactionSource = itemSource)
                     .clip(itemShape)
                     .background(itemBg)
-                    .then(
-                        if (selected) {
-                            Modifier.glassBorder(
-                                shape = itemShape,
-                                strokeWidth = StrokeWidthBorder,
-                                startColor = appColors.accent.copy(alpha = 0.4f),
-                                endColor = appColors.glassBorderSubtle
-                            )
-                        } else {
-                            Modifier
-                        }
-                    )
                     .clickable(
                         interactionSource = itemSource,
                         indication = null

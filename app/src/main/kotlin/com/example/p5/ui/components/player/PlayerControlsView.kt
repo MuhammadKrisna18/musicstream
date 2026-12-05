@@ -50,7 +50,6 @@ import com.example.p5.ui.theme.ActionButtonSizeSm
 import com.example.p5.ui.theme.ActionButtonSizeXl
 import com.example.p5.ui.theme.GlassBorderSubtle
 import com.example.p5.ui.theme.IconSizeXl
-import com.example.p5.ui.theme.ObsidianBlack
 import com.example.p5.ui.theme.PlayButtonSizeFull
 import com.example.p5.ui.theme.ScalePressedButton
 import com.example.p5.ui.theme.ScalePressedRound
@@ -114,7 +113,7 @@ fun PlayerControlsView(
             )
 
             val playSource = remember { MutableInteractionSource() }
-            val iconTint = if (accentColor.luminance() > 0.45f) ObsidianBlack else Color.White
+            val iconTint = if (accentColor.luminance() > 0.45f) Color.Black else Color.White
             Box(
                 modifier = Modifier
                     .size(PlayButtonSizeFull)

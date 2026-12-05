@@ -46,7 +46,7 @@ import com.example.p5.ui.theme.GlassBorderBright
 import com.example.p5.ui.theme.GlassBorderSubtle
 import com.example.p5.ui.theme.GlassFillLight
 import com.example.p5.ui.theme.IconSizeLg
-import com.example.p5.ui.theme.ObsidianCardHigh
+import com.example.p5.ui.theme.AppTheme
 import com.example.p5.ui.theme.ScaleAlbumPaused
 import com.example.p5.ui.theme.ScaleAlbumPlaying
 import com.example.p5.ui.theme.ScalePressedIcon
@@ -85,7 +85,7 @@ fun PlayerAlbumView(
                 .aspectRatio(1f)
                 .scale(albumScale)
                 .clip(albumShape)
-                .background(ObsidianCardHigh)
+                .background(AppTheme.colors.cardHigh)
                 .glassBorder(
                     shape = albumShape,
                     strokeWidth = StrokeWidthBorder,

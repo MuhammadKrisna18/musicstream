@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.theme.AppTheme
 import com.example.p5.ui.theme.CornerRadiusCard
 import com.example.p5.ui.theme.IconSizeStandard
@@ -47,12 +46,6 @@ fun SettingsSectionCard(
             .fillMaxWidth()
             .clip(cardShape)
             .background(appColors.card)
-            .glassBorder(
-                shape = cardShape,
-                strokeWidth = StrokeWidthBorder,
-                startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                endColor = appColors.glassBorderSubtle
-            )
             .padding(SpacingMd)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

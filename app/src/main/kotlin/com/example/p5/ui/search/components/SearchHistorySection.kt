@@ -30,7 +30,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p5.R
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
 
@@ -99,14 +98,8 @@ fun SearchHistorySection(
                             targetScale = 0.94f,
                             interactionSource = interactionSource
                         )
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(appColors.glassFillLight)
-                        .glassBorder(
-                            shape = RoundedCornerShape(20.dp),
-                            strokeWidth = 1.dp,
-                            startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                            endColor = appColors.glassBorderSubtle
-                        )
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(appColors.cardHigh)
                         .clickable(
                             interactionSource = interactionSource,
                             indication = null

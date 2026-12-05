@@ -25,7 +25,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p5.R
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.theme.AppTheme
 
 @Composable
@@ -41,14 +40,8 @@ fun SearchBarField(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
-            .background(appColors.glassFillLight)
-            .glassBorder(
-                shape = RoundedCornerShape(22.dp),
-                strokeWidth = 1.dp,
-                startColor = appColors.glassBorderBright.copy(alpha = 0.4f),
-                endColor = appColors.glassBorderSubtle
-            )
+            .clip(RoundedCornerShape(14.dp))
+            .background(appColors.cardHigh)
     ) {
         OutlinedTextField(
             value = query,

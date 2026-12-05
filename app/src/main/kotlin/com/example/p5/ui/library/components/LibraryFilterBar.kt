@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p5.domain.model.LibrarySortOrder
-import com.example.p5.ui.components.glass.glassBorder
 import com.example.p5.ui.components.glass.pressedScale
 import com.example.p5.ui.theme.AppTheme
 
@@ -69,19 +68,7 @@ fun LibraryFilterBar(
                             interactionSource = interactionSource
                         )
                         .clip(chipShape)
-                        .background(if (isSelected) appColors.accent else appColors.glassFillLight)
-                        .then(
-                            if (!isSelected) {
-                                Modifier.glassBorder(
-                                    shape = chipShape,
-                                    strokeWidth = 1.dp,
-                                    startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                                    endColor = appColors.glassBorderSubtle
-                                )
-                            } else {
-                                Modifier
-                            }
-                        )
+                        .background(if (isSelected) appColors.accent else appColors.cardHigh)
                         .clickable(
                             interactionSource = interactionSource,
                             indication = null
@@ -115,19 +102,7 @@ fun LibraryFilterBar(
                                 interactionSource = interactionSource
                             )
                             .clip(chipShape)
-                            .background(if (isAllSelected) appColors.accent else appColors.glassFillLight)
-                            .then(
-                                if (!isAllSelected) {
-                                    Modifier.glassBorder(
-                                        shape = chipShape,
-                                        strokeWidth = 1.dp,
-                                        startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                                        endColor = appColors.glassBorderSubtle
-                                    )
-                                } else {
-                                    Modifier
-                                }
-                            )
+                            .background(if (isAllSelected) appColors.accent else appColors.cardHigh)
                             .clickable(
                                 interactionSource = interactionSource,
                                 indication = null
@@ -157,19 +132,7 @@ fun LibraryFilterBar(
                                 interactionSource = interactionSource
                             )
                             .clip(chipShape)
-                            .background(if (isSelected) appColors.accent else appColors.glassFillLight)
-                            .then(
-                                if (!isSelected) {
-                                    Modifier.glassBorder(
-                                        shape = chipShape,
-                                        strokeWidth = 1.dp,
-                                        startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                                        endColor = appColors.glassBorderSubtle
-                                    )
-                                } else {
-                                    Modifier
-                                }
-                            )
+                            .background(if (isSelected) appColors.accent else appColors.cardHigh)
                             .clickable(
                                 interactionSource = interactionSource,
                                 indication = null

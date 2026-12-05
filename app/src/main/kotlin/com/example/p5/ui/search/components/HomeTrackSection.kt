@@ -144,177 +144,119 @@ fun TrendingTrackCard(
 ) {
     val appColors = AppTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
-    val cardShape = remember { RoundedCornerShape(CornerRadiusCardLg) }
+    val artworkShape = remember { RoundedCornerShape(10.dp) }
 
-    Box(
+    Column(
         modifier = modifier
             .width(ArtworkCardWidth)
-            .height(ArtworkCardHeight)
             .pressedScale(targetScale = ScalePressedCard, interactionSource = interactionSource)
-            .clip(cardShape)
-            .background(appColors.card)
-            .then(
-                if (isSelected) {
-                    Modifier.glassBorder(
-                        shape = cardShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.accent.copy(alpha = 0.5f),
-                        endColor = appColors.glassBorderSubtle,
-                        accentGlow = appColors.accentGlow
-                    )
-                } else {
-                    Modifier
-                }
-            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null
             ) { onSongClick(song) }
     ) {
-        ArtworkImage(
-            imageUrl = song.thumbnailUrl,
-            contentDescription = song.title,
-            modifier = Modifier.fillMaxSize()
-        )
-
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color.Black.copy(alpha = 0.45f),
-                            appColors.card.copy(alpha = 0.94f)
-                        ),
-                        startY = 60f
-                    )
-                )
-        )
+                .size(ArtworkCardWidth)
+                .clip(artworkShape)
+                .background(appColors.card)
+        ) {
+            ArtworkImage(
+                imageUrl = song.thumbnailUrl,
+                contentDescription = song.title,
+                modifier = Modifier.fillMaxSize()
+            )
 
-        if (rankNumber != null) {
-            val isTopThree = rankNumber in 1..3
-            val badgeBg = if (isTopThree) appColors.accent else Color.Black.copy(alpha = 0.68f)
-            val badgeTextColor = if (isTopThree) appColors.onAccent else Color.White
+            if (rankNumber != null) {
+                val isTopThree = rankNumber in 1..3
+                val badgeBg = if (isTopThree) appColors.accent else Color.Black.copy(alpha = 0.72f)
+                val badgeTextColor = if (isTopThree) appColors.onAccent else Color.White
 
-            Row(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(8.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(badgeBg)
-                    .glassBorder(
-                        shape = RoundedCornerShape(10.dp),
-                        strokeWidth = 1.dp,
-                        startColor = if (isTopThree) appColors.accentLight else appColors.glassBorderBright.copy(alpha = 0.4f),
-                        endColor = Color.Transparent
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(8.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(badgeBg)
+                        .padding(horizontal = 7.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "#$rankNumber",
+                        color = badgeTextColor,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold
                     )
-                    .padding(horizontal = 7.dp, vertical = 3.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = "#$rankNumber",
-                    color = badgeTextColor,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-                if (isSelected && isPlaying) {
+                    if (isSelected && isPlaying) {
+                        MiniEqualizer(
+                            barColor = badgeTextColor,
+                            isPlaying = true
+                        )
+                    }
+                }
+            } else if (isSelected && isPlaying) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(8.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(appColors.accent.copy(alpha = 0.9f))
+                        .padding(horizontal = 6.dp, vertical = 4.dp)
+                ) {
                     MiniEqualizer(
-                        barColor = badgeTextColor,
+                        barColor = appColors.onAccent,
                         isPlaying = true
                     )
                 }
             }
-        } else if (isSelected && isPlaying) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(8.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(appColors.accent.copy(alpha = 0.85f))
-                    .padding(horizontal = 6.dp, vertical = 4.dp)
-            ) {
-                MiniEqualizer(
-                    barColor = appColors.onAccent,
-                    isPlaying = true
-                )
-            }
-        }
 
-        if (onMoreOptionsClick != null) {
-            val moreSource = remember { MutableInteractionSource() }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .size(ActionButtonSizeXs)
-                    .pressedScale(targetScale = ScalePressedButton, interactionSource = moreSource)
-                    .clip(CircleShape)
-                    .background(appColors.glassFillLight)
-                    .glassBorder(
-                        shape = CircleShape,
-                        strokeWidth = StrokeWidthBorder,
-                        startColor = appColors.glassBorderBright.copy(alpha = 0.35f),
-                        endColor = appColors.glassBorderSubtle
-                    )
-                    .clickable(
-                        interactionSource = moreSource,
-                        indication = null
-                    ) { onMoreOptionsClick(song) },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.MoreVert,
-                    contentDescription = null,
-                    tint = appColors.textPrimary,
-                    modifier = Modifier.size(IconSizeSm)
-                )
-            }
-        }
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomStart)
-                .padding(10.dp)
-        ) {
-            Text(
-                text = song.title,
-                color = if (isSelected) appColors.accent else appColors.textPrimary,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 17.sp,
-                maxLines = 2,
-                minLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = song.artist,
-                    color = appColors.textSecondary,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-
-                if (song.durationFormatted.isNotBlank()) {
-                    Text(
-                        text = song.durationFormatted,
-                        color = appColors.textMuted,
-                        fontSize = 10.sp,
-                        modifier = Modifier.padding(start = 4.dp)
+            if (onMoreOptionsClick != null) {
+                val moreSource = remember { MutableInteractionSource() }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(6.dp)
+                        .size(ActionButtonSizeXs)
+                        .pressedScale(targetScale = ScalePressedButton, interactionSource = moreSource)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.55f))
+                        .clickable(
+                            interactionSource = moreSource,
+                            indication = null
+                        ) { onMoreOptionsClick(song) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.MoreVert,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(IconSizeSm)
                     )
                 }
             }
         }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = song.title,
+            color = if (isSelected) appColors.accent else appColors.textPrimary,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            lineHeight = 17.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+
+        Spacer(modifier = Modifier.height(2.dp))
+
+        Text(
+            text = song.artist,
+            color = appColors.textSecondary,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
