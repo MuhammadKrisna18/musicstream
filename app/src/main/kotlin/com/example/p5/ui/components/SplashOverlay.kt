@@ -3,13 +3,14 @@ package com.example.p5.ui.components
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -54,28 +56,34 @@ fun SplashOverlay(
 
     LaunchedEffect(Unit) {
         started = true
-        delay(850L)
+        delay(1450L)
         onFinished()
     }
 
     val logoScale by animateFloatAsState(
-        targetValue = if (started) 1f else 0.78f,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = 260f),
+        targetValue = if (started) 1f else 0.85f,
+        animationSpec = tween(durationMillis = 750, easing = FastOutSlowInEasing),
         label = "splash_logo_scale"
     )
 
     val titleAlpha by animateFloatAsState(
         targetValue = if (started) 1f else 0f,
-        animationSpec = tween(durationMillis = 480, delayMillis = 120, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = 650, delayMillis = 220, easing = FastOutSlowInEasing),
         label = "splash_title_alpha"
+    )
+
+    val titleOffsetY by animateDpAsState(
+        targetValue = if (started) 0.dp else 10.dp,
+        animationSpec = tween(durationMillis = 650, delayMillis = 220, easing = FastOutSlowInEasing),
+        label = "splash_title_offset"
     )
 
     val pulseTransition = rememberInfiniteTransition(label = "splash_pulse")
     val pulseScale by pulseTransition.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.18f,
+        initialValue = 0.94f,
+        targetValue = 1.15f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 900, easing = FastOutSlowInEasing),
+            animation = tween(durationMillis = 1100, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "splash_pulse_scale"
@@ -83,7 +91,12 @@ fun SplashOverlay(
 
     AnimatedVisibility(
         visible = visible,
-        exit = fadeOut(animationSpec = tween(durationMillis = 360)),
+        exit = fadeOut(
+            animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing)
+        ) + scaleOut(
+            targetScale = 1.04f,
+            animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing)
+        ),
         modifier = modifier
     ) {
         Box(
@@ -124,7 +137,9 @@ fun SplashOverlay(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.alpha(titleAlpha)
+                    modifier = Modifier
+                        .offset(y = titleOffsetY)
+                        .alpha(titleAlpha)
                 ) {
                     Text(
                         text = stringResource(R.string.app_title_music),
