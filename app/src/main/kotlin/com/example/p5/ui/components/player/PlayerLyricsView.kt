@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,9 +28,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -58,7 +54,6 @@ import com.example.p5.ui.theme.CornerRadiusPill
 import com.example.p5.ui.theme.GlassBorderBright
 import com.example.p5.ui.theme.GlassBorderSubtle
 import com.example.p5.ui.theme.GlassFillLight
-import com.example.p5.ui.theme.IconSizeSm
 import com.example.p5.ui.theme.SpacingLg
 import com.example.p5.ui.theme.SpacingSm
 import com.example.p5.ui.theme.SpacingXxl
@@ -75,7 +70,6 @@ fun PlayerLyricsView(
     isLyricsLoading: Boolean,
     currentPositionMs: Long,
     onSeekTo: (Long) -> Unit,
-    onRetryFetchLyrics: () -> Unit,
     accentColor: Color = ToscaPrimary,
     modifier: Modifier = Modifier
 ) {
@@ -148,27 +142,6 @@ fun PlayerLyricsView(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = SpacingXxl)
                 )
-                Spacer(modifier = Modifier.height(16.dp))
-                Button(
-                    onClick = onRetryFetchLyrics,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = accentColor.copy(alpha = 0.14f),
-                        contentColor = accentColor
-                    ),
-                    shape = RoundedCornerShape(CornerRadiusPill)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = null,
-                        modifier = Modifier.size(IconSizeSm)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.player_lyrics_retry),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
             }
         } else if (lyrics.isInstrumental) {
             Box(

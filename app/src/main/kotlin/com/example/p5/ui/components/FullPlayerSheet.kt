@@ -62,7 +62,6 @@ fun FullPlayerSheet(
     onSetSleepTimerMinutes: (Int) -> Unit,
     onSetSleepTimerEndOfTrack: () -> Unit,
     onCancelSleepTimer: () -> Unit,
-    onRetryFetchLyrics: () -> Unit,
     onToggleFavorite: () -> Unit,
     onDismiss: () -> Unit,
     onArtistClick: ((channelId: String?, artistName: String) -> Unit)? = null
@@ -175,7 +174,6 @@ fun FullPlayerSheet(
                                     isLyricsLoading = playerState.isLyricsLoading,
                                     currentPositionMs = playerState.currentPositionMs,
                                     onSeekTo = onSeekTo,
-                                    onRetryFetchLyrics = onRetryFetchLyrics,
                                     accentColor = palette.accent
                                 )
                             }

@@ -72,10 +72,6 @@ class PlayerViewModel(
         musicPlayerManager.cancelSleepTimer()
     }
 
-    fun retryFetchLyrics() {
-        musicPlayerManager.retryFetchLyrics()
-    }
-
     fun toggleFavoriteCurrentSong() {
         musicPlayerManager.toggleFavoriteCurrentSong()
     }

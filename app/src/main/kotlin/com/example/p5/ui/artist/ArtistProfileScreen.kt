@@ -251,7 +251,6 @@ fun ArtistProfileScreen(
                     onSetSleepTimerMinutes = playerViewModel::setSleepTimerMinutes,
                     onSetSleepTimerEndOfTrack = playerViewModel::setSleepTimerEndOfTrack,
                     onCancelSleepTimer = playerViewModel::cancelSleepTimer,
-                    onRetryFetchLyrics = playerViewModel::retryFetchLyrics,
                     onToggleFavorite = playerViewModel::toggleFavoriteCurrentSong,
                     onDismiss = { isFullPlayerVisible = false },
                     onArtistClick = { nextChannelId, nextArtistName ->

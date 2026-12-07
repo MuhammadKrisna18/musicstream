@@ -281,11 +281,6 @@ class MusicPlayerManager(
         audioPlayer.updateSleepTimerState(null, false)
     }
 
-    fun retryFetchLyrics() {
-        val current = playerState.value.currentSong ?: return
-        loadLyrics(current)
-    }
-
     fun toggleFavoriteCurrentSong() {
         val song = playerState.value.currentSong ?: return
         scope.launch {
