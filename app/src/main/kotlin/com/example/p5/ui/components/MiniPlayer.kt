@@ -40,9 +40,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
@@ -104,15 +104,20 @@ fun MiniPlayer(
     ) {
         if (currentSong == null) return@AnimatedVisibility
 
-        val infiniteTransition = rememberInfiniteTransition(label = "island_art_rotate")
-        val rotationAngle by infiniteTransition.animateFloat(
-            initialValue = 0f,
-            targetValue = 360f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = DurationAtmospheric, easing = LinearEasing)
-            ),
-            label = "island_art_angle"
-        )
+        val rotationAngle = if (playerState.isPlaying) {
+            val infiniteTransition = rememberInfiniteTransition(label = "island_art_rotate")
+            val animatedAngle by infiniteTransition.animateFloat(
+                initialValue = 0f,
+                targetValue = 360f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = DurationAtmospheric, easing = LinearEasing)
+                ),
+                label = "island_art_angle"
+            )
+            animatedAngle
+        } else {
+            0f
+        }
 
         val progress = if (playerState.durationMs > 0) {
             (playerState.currentPositionMs.toFloat() / playerState.durationMs.toFloat()).coerceIn(0f, 1f)
@@ -168,7 +173,7 @@ fun MiniPlayer(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .rotate(if (playerState.isPlaying) rotationAngle else 0f)
+                                .graphicsLayer { rotationZ = rotationAngle }
                         )
                     }
 

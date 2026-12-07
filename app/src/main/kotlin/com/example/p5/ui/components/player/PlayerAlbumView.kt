@@ -96,6 +96,7 @@ fun PlayerAlbumView(
             ArtworkImage(
                 imageUrl = song.thumbnailUrl,
                 contentDescription = song.title,
+                useBlurBackground = true,
                 modifier = Modifier.fillMaxSize()
             )
         }

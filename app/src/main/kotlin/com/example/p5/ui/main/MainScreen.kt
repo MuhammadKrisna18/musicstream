@@ -32,6 +32,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.p5.R
+import com.example.p5.domain.model.PlayerState
 import com.example.p5.domain.model.Song
 import com.example.p5.ui.common.AppViewModelProvider
 import com.example.p5.ui.components.FloatingDock
@@ -145,6 +146,13 @@ fun MainScreen(
                 )
             }
 
+            val stableListPlayerState = remember(playerState.currentSong?.id, playerState.isPlaying) {
+                PlayerState(
+                    currentSong = playerState.currentSong,
+                    isPlaying = playerState.isPlaying
+                )
+            }
+
             Crossfade(
                 targetState = selectedTab,
                 animationSpec = tween(durationMillis = 200),
@@ -154,7 +162,7 @@ fun MainScreen(
                     0 -> {
                         HomeScreen(
                             searchViewModel = searchViewModel,
-                            playerState = playerState,
+                            playerState = stableListPlayerState,
                             onSongClick = { song -> playerViewModel.playSong(song) },
                             onPlayQueue = { songs, index -> playerViewModel.playQueue(songs, index) },
                             onMoreOptionsClick = { song -> selectedSongForMenu = song },
@@ -166,7 +174,7 @@ fun MainScreen(
                     1 -> {
                         SearchScreen(
                             searchViewModel = searchViewModel,
-                            playerState = playerState,
+                            playerState = stableListPlayerState,
                             onSongClick = { song -> playerViewModel.playSong(song) },
                             onPlayQueue = { songs, index -> playerViewModel.playQueue(songs, index) },
                             onMoreOptionsClick = { song -> selectedSongForMenu = song },
@@ -179,7 +187,7 @@ fun MainScreen(
                     2 -> {
                         LibraryScreen(
                             libraryViewModel = libraryViewModel,
-                            playerState = playerState,
+                            playerState = stableListPlayerState,
                             onSongClick = { song -> playerViewModel.playSong(song) },
                             onPlayQueue = { songs, index -> playerViewModel.playQueue(songs, index) },
                             onMoreOptionsClick = { song -> selectedSongForMenu = song },

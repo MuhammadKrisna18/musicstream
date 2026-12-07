@@ -21,7 +21,8 @@ fun ArtworkImage(
     imageUrl: String,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    preserveWideAspect: Boolean = true
+    preserveWideAspect: Boolean = true,
+    useBlurBackground: Boolean = false
 ) {
     val appColors = AppTheme.colors
     val resolvedUrl = remember(imageUrl) { ThumbnailUrlResolver.upgradeUrl(imageUrl) }
@@ -34,20 +35,28 @@ fun ArtworkImage(
         contentAlignment = Alignment.Center
     ) {
         if (isWideVideo) {
-            AsyncImage(
-                model = resolvedUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .blur(18.dp)
-                    .alpha(0.45f)
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.25f))
-            )
+            if (useBlurBackground) {
+                AsyncImage(
+                    model = resolvedUrl,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .blur(18.dp)
+                        .alpha(0.45f)
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.25f))
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.72f))
+                )
+            }
             AsyncImage(
                 model = resolvedUrl,
                 contentDescription = contentDescription,

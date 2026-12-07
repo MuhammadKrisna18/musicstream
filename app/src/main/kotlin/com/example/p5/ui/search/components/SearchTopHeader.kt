@@ -26,7 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,16 +47,21 @@ fun SearchTopHeader(
     modifier: Modifier = Modifier
 ) {
     val appColors = AppTheme.colors
-    val refreshTransition = rememberInfiniteTransition(label = "refresh_angle")
-    val refreshAngle by refreshTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 800, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "refresh_spin"
-    )
+    val refreshAngle = if (isRefreshing) {
+        val refreshTransition = rememberInfiniteTransition(label = "refresh_angle")
+        val animatedAngle by refreshTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 800, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "refresh_spin"
+        )
+        animatedAngle
+    } else {
+        0f
+    }
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -134,7 +139,7 @@ fun SearchTopHeader(
                     tint = if (isRefreshing) appColors.accent else appColors.textSecondary,
                     modifier = Modifier
                         .size(20.dp)
-                        .rotate(if (isRefreshing) refreshAngle else 0f)
+                        .graphicsLayer { rotationZ = refreshAngle }
                 )
             }
         }
