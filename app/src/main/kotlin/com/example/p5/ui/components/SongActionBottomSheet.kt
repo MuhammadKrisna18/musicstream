@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
@@ -76,6 +77,7 @@ fun SongActionBottomSheet(
     onToggleFavorite: (Song) -> Unit,
     onToggleDownload: ((Song) -> Unit)? = null,
     onAddToQueueNext: (Song) -> Unit,
+    onAddToPlaylist: ((Song) -> Unit)? = null,
     onViewArtist: ((channelId: String?, artistName: String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
@@ -255,6 +257,19 @@ fun SongActionBottomSheet(
                     onDismiss()
                 }
             )
+
+            if (onAddToPlaylist != null) {
+                ActionSheetRow(
+                    icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
+                    iconTint = appColors.textPrimary,
+                    title = "Tambahkan ke Playlist",
+                    subtitle = "Simpan lagu ini ke playlist pribadi Anda",
+                    onClick = {
+                        onDismiss()
+                        onAddToPlaylist(song)
+                    }
+                )
+            }
 
             if (onViewArtist != null) {
                 ActionSheetRow(

@@ -38,8 +38,10 @@
 
     <string name="library_title">My Library</string>
     <string name="library_subtitle_favorites">%1$d favorite songs</string>
+    <string name="library_subtitle_playlists">%1$d personal playlists</string>
     <string name="library_subtitle_history">%1$d tracks played</string>
     <string name="library_tab_favorites">Favorites (%1$d)</string>
+    <string name="library_tab_playlists">Playlists (%1$d)</string>
     <string name="library_tab_history">History (%1$d)</string>
     <string name="library_empty_favorites_title">No Favorite Songs Yet</string>
     <string name="library_empty_favorites_desc">Tap the heart icon on any playing song to save it to your favorites.</string>

@@ -39,7 +39,8 @@ object AppViewModelProvider {
                 musicApplication().container.favoriteRepository,
                 musicApplication().container.historyRepository,
                 musicApplication().container.savedSongRepository,
-                musicApplication().container.downloadRepository
+                musicApplication().container.downloadRepository,
+                musicApplication().container.userPlaylistRepository
             )
         }
         initializer {

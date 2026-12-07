@@ -3,10 +3,12 @@ package com.example.p5.ui.library
 import com.example.p5.domain.model.ActiveDownloadItem
 import com.example.p5.domain.model.LibrarySortOrder
 import com.example.p5.domain.model.Song
+import com.example.p5.domain.model.UserPlaylist
 import com.example.p5.domain.repository.DownloadRepository
 import com.example.p5.domain.repository.FavoriteRepository
 import com.example.p5.domain.repository.HistoryRepository
 import com.example.p5.domain.repository.SavedSongRepository
+import com.example.p5.domain.repository.UserPlaylistRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -119,6 +121,57 @@ class LibraryViewModelTest {
         }
     }
 
+    private class FakeUserPlaylistRepository : UserPlaylistRepository {
+        val playlistsFlow = MutableStateFlow<List<UserPlaylist>>(emptyList())
+        private var nextId = 1L
+
+        override fun getAllPlaylists(): Flow<List<UserPlaylist>> = playlistsFlow
+
+        override suspend fun createPlaylist(name: String): Result<Long> {
+            val id = nextId++
+            playlistsFlow.value = listOf(
+                UserPlaylist(id = id, name = name.trim(), createdAt = 1000L + id)
+            ) + playlistsFlow.value
+            return Result.success(id)
+        }
+
+        override suspend fun renamePlaylist(playlistId: Long, newName: String): Result<Unit> {
+            playlistsFlow.value = playlistsFlow.value.map {
+                if (it.id == playlistId) it.copy(name = newName.trim()) else it
+            }
+            return Result.success(Unit)
+        }
+
+        override suspend fun deletePlaylist(playlistId: Long): Result<Unit> {
+            playlistsFlow.value = playlistsFlow.value.filterNot { it.id == playlistId }
+            return Result.success(Unit)
+        }
+
+        override suspend fun addSongToPlaylist(playlistId: Long, song: Song): Result<Boolean> {
+            var added = false
+            playlistsFlow.value = playlistsFlow.value.map { playlist ->
+                if (playlist.id == playlistId && playlist.songs.none { it.id == song.id }) {
+                    added = true
+                    playlist.copy(songs = listOf(song) + playlist.songs)
+                } else {
+                    playlist
+                }
+            }
+            return Result.success(added)
+        }
+
+        override suspend fun removeSongFromPlaylist(playlistId: Long, songId: String): Result<Unit> {
+            playlistsFlow.value = playlistsFlow.value.map { playlist ->
+                if (playlist.id == playlistId) {
+                    playlist.copy(songs = playlist.songs.filterNot { it.id == songId })
+                } else {
+                    playlist
+                }
+            }
+            return Result.success(Unit)
+        }
+    }
+
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
@@ -135,7 +188,8 @@ class LibraryViewModelTest {
             favoriteRepository = FakeFavoriteRepository(),
             historyRepository = FakeHistoryRepository(),
             savedSongRepository = FakeSavedSongRepository(),
-            downloadRepository = FakeDownloadRepository()
+            downloadRepository = FakeDownloadRepository(),
+            userPlaylistRepository = FakeUserPlaylistRepository()
         )
 
         assertEquals(LibrarySortOrder.LATEST_ADDED, viewModel.sortOrder.value)
@@ -149,7 +203,8 @@ class LibraryViewModelTest {
             favoriteRepository = FakeFavoriteRepository(),
             historyRepository = FakeHistoryRepository(),
             savedSongRepository = FakeSavedSongRepository(),
-            downloadRepository = FakeDownloadRepository()
+            downloadRepository = FakeDownloadRepository(),
+            userPlaylistRepository = FakeUserPlaylistRepository()
         )
 
         assertNull(viewModel.selectedArtist.value)
@@ -167,7 +222,8 @@ class LibraryViewModelTest {
             favoriteRepository = favRepo,
             historyRepository = FakeHistoryRepository(),
             savedSongRepository = FakeSavedSongRepository(),
-            downloadRepository = FakeDownloadRepository()
+            downloadRepository = FakeDownloadRepository(),
+            userPlaylistRepository = FakeUserPlaylistRepository()
         )
 
         val testSong = Song(
@@ -201,7 +257,8 @@ class LibraryViewModelTest {
             favoriteRepository = FakeFavoriteRepository(),
             historyRepository = FakeHistoryRepository(),
             savedSongRepository = FakeSavedSongRepository(),
-            downloadRepository = downloadRepo
+            downloadRepository = downloadRepo,
+            userPlaylistRepository = FakeUserPlaylistRepository()
         )
 
         val testSong = Song(
@@ -236,7 +293,8 @@ class LibraryViewModelTest {
             favoriteRepository = FakeFavoriteRepository(),
             historyRepository = histRepo,
             savedSongRepository = FakeSavedSongRepository(),
-            downloadRepository = FakeDownloadRepository()
+            downloadRepository = FakeDownloadRepository(),
+            userPlaylistRepository = FakeUserPlaylistRepository()
         )
 
         val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
@@ -257,7 +315,8 @@ class LibraryViewModelTest {
             favoriteRepository = FakeFavoriteRepository(),
             historyRepository = FakeHistoryRepository(),
             savedSongRepository = FakeSavedSongRepository(),
-            downloadRepository = downloadRepo
+            downloadRepository = downloadRepo,
+            userPlaylistRepository = FakeUserPlaylistRepository()
         )
 
         val testSong = Song(
@@ -278,6 +337,48 @@ class LibraryViewModelTest {
         assertEquals(1, viewModel.uiState.value.activeDownloads.size)
         assertEquals(45, viewModel.uiState.value.downloadProgress["s_dl_progress"])
         assertTrue(viewModel.uiState.value.activeDownloadIds.contains("s_dl_progress"))
+
+        collectJob.cancel()
+    }
+
+    @Test
+    fun userPlaylists_createAddRenameAndDeleteUpdatesUiState() = runTest {
+        val playlistRepo = FakeUserPlaylistRepository()
+        val viewModel = LibraryViewModel(
+            favoriteRepository = FakeFavoriteRepository(),
+            historyRepository = FakeHistoryRepository(),
+            savedSongRepository = FakeSavedSongRepository(),
+            downloadRepository = FakeDownloadRepository(),
+            userPlaylistRepository = playlistRepo
+        )
+        val song = Song(
+            id = "pl_song_1",
+            title = "Idol",
+            artist = "YOASOBI",
+            thumbnailUrl = "https://img.example/idol.jpg",
+            webUrl = "",
+            durationSeconds = 213,
+            durationFormatted = "3:33"
+        )
+
+        val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect {}
+        }
+
+        viewModel.createPlaylist("Anime Hits", initialSong = song)
+        assertEquals(1, viewModel.uiState.value.userPlaylists.size)
+        val created = viewModel.uiState.value.userPlaylists.first()
+        assertEquals("Anime Hits", created.name)
+        assertEquals(1, created.songCount)
+
+        viewModel.renamePlaylist(created.id, "Top Anime")
+        assertEquals("Top Anime", viewModel.uiState.value.userPlaylists.first().name)
+
+        viewModel.removeSongFromPlaylist(created.id, song.id)
+        assertEquals(0, viewModel.uiState.value.userPlaylists.first().songCount)
+
+        viewModel.deletePlaylist(created.id)
+        assertTrue(viewModel.uiState.value.userPlaylists.isEmpty())
 
         collectJob.cancel()
     }

@@ -38,6 +38,7 @@ import com.example.p5.ui.common.AppViewModelProvider
 import com.example.p5.ui.components.FloatingDock
 import com.example.p5.ui.components.FullPlayerSheet
 import com.example.p5.ui.components.MiniPlayer
+import com.example.p5.ui.components.AddToPlaylistBottomSheet
 import com.example.p5.ui.components.SongActionBottomSheet
 import com.example.p5.ui.components.UpdateDialog
 import com.example.p5.ui.home.HomeScreen
@@ -71,6 +72,7 @@ fun MainScreen(
     var selectedTab by remember { mutableIntStateOf(0) }
     var isFullPlayerVisible by remember { mutableStateOf(false) }
     var selectedSongForMenu by remember { mutableStateOf<Song?>(null) }
+    var selectedSongForPlaylist by remember { mutableStateOf<Song?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
 
@@ -301,8 +303,25 @@ fun MainScreen(
                             )
                         }
                     },
+                    onAddToPlaylist = { song ->
+                        selectedSongForPlaylist = song
+                    },
                     onViewArtist = { channelId, artistName ->
                         onNavigateToArtist(channelId ?: "", artistName)
+                    }
+                )
+            }
+
+            if (selectedSongForPlaylist != null) {
+                AddToPlaylistBottomSheet(
+                    song = selectedSongForPlaylist,
+                    playlists = libraryUiState.userPlaylists,
+                    onDismiss = { selectedSongForPlaylist = null },
+                    onSelectPlaylist = { playlist, song ->
+                        libraryViewModel.addSongToPlaylist(playlist.id, playlist.name, song)
+                    },
+                    onCreatePlaylistWithSong = { name, song ->
+                        libraryViewModel.createPlaylist(name, initialSong = song)
                     }
                 )
             }

@@ -22,6 +22,7 @@ class InnerTubePlayerParser {
         var bestAudioUrl: String? = null
         var bestBitrate: Double? = null
         var bestFormat = "m4a"
+        var bestIsMp4 = false
 
         for (i in 0 until adaptiveFormats.length()) {
             val formatObj = adaptiveFormats.getJSONObject(i)
@@ -31,18 +32,19 @@ class InnerTubePlayerParser {
             val url = formatObj.optString("url")
             if (url.isNullOrEmpty()) continue
 
-            val itag = formatObj.optInt("itag", 0)
             val bitrate = formatObj.optDouble("bitrate", 0.0)
+            val isMp4 = mimeType.contains("mp4")
+            val currentBestBitrate = bestBitrate ?: -1.0
 
-            if (itag == 140) {
+            val isBetter = bestAudioUrl == null ||
+                bitrate > currentBestBitrate ||
+                (bitrate == currentBestBitrate && isMp4 && !bestIsMp4)
+
+            if (isBetter) {
                 bestAudioUrl = url
                 bestBitrate = bitrate
-                bestFormat = "m4a"
-                break
-            } else if (bestAudioUrl == null || bitrate > (bestBitrate ?: 0.0)) {
-                bestAudioUrl = url
-                bestBitrate = bitrate
-                bestFormat = if (mimeType.contains("mp4")) "m4a" else "webm"
+                bestIsMp4 = isMp4
+                bestFormat = if (isMp4) "m4a" else "webm"
             }
         }
 

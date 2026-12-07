@@ -14,6 +14,7 @@ import com.example.p5.data.repository.SavedSongRepositoryImpl
 import com.example.p5.data.repository.SearchHistoryRepositoryImpl
 import com.example.p5.data.repository.ThemeRepositoryImpl
 import com.example.p5.data.repository.UpdateRepositoryImpl
+import com.example.p5.data.repository.UserPlaylistRepositoryImpl
 import com.example.p5.domain.player.AudioPlayer
 import com.example.p5.domain.repository.DownloadRepository
 import com.example.p5.domain.repository.FavoriteRepository
@@ -24,6 +25,7 @@ import com.example.p5.domain.repository.SavedSongRepository
 import com.example.p5.domain.repository.SearchHistoryRepository
 import com.example.p5.domain.repository.ThemeRepository
 import com.example.p5.domain.repository.UpdateRepository
+import com.example.p5.domain.repository.UserPlaylistRepository
 import com.example.p5.domain.usecase.GetArtistAllSongsUseCase
 import com.example.p5.domain.usecase.GetArtistProfileUseCase
 import com.example.p5.domain.usecase.GetCuratedPlaylistsUseCase
@@ -66,6 +68,7 @@ interface AppContainer {
     val historyRepository: HistoryRepository
     val searchHistoryRepository: SearchHistoryRepository
     val themeRepository: ThemeRepository
+    val userPlaylistRepository: UserPlaylistRepository
     val okHttpClient: OkHttpClient
 }
 
@@ -190,5 +193,9 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
 
     override val themeRepository: ThemeRepository by lazy {
         ThemeRepositoryImpl(context)
+    }
+
+    override val userPlaylistRepository: UserPlaylistRepository by lazy {
+        UserPlaylistRepositoryImpl(dbHelper)
     }
 }

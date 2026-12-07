@@ -46,6 +46,7 @@ import com.example.p5.ui.artist.components.ArtistTopSongsSection
 import com.example.p5.ui.common.AppViewModelProvider
 import com.example.p5.ui.components.FullPlayerSheet
 import com.example.p5.ui.components.MiniPlayer
+import com.example.p5.ui.components.AddToPlaylistBottomSheet
 import com.example.p5.ui.components.SongActionBottomSheet
 import com.example.p5.ui.components.SongItem
 import com.example.p5.ui.library.LibraryViewModel
@@ -74,6 +75,7 @@ fun ArtistProfileScreen(
 
     var isFullPlayerVisible by remember { mutableStateOf(false) }
     var selectedSongForMenu by remember { mutableStateOf<Song?>(null) }
+    var selectedSongForPlaylist by remember { mutableStateOf<Song?>(null) }
 
     LaunchedEffect(channelId) {
         viewModel.loadArtist(channelId, artistNameFallback)
@@ -287,10 +289,27 @@ fun ArtistProfileScreen(
                     onAddToQueueNext = { song ->
                         playerViewModel.addToQueueNext(song)
                     },
+                    onAddToPlaylist = { song ->
+                        selectedSongForPlaylist = song
+                    },
                     onViewArtist = { nextChannelId, nextArtistName ->
                         if (!nextChannelId.isNullOrBlank() && nextChannelId != channelId) {
                             onNavigateToArtist?.invoke(nextChannelId, nextArtistName)
                         }
+                    }
+                )
+            }
+
+            if (selectedSongForPlaylist != null) {
+                AddToPlaylistBottomSheet(
+                    song = selectedSongForPlaylist,
+                    playlists = libraryUiState.userPlaylists,
+                    onDismiss = { selectedSongForPlaylist = null },
+                    onSelectPlaylist = { playlist, song ->
+                        libraryViewModel.addSongToPlaylist(playlist.id, playlist.name, song)
+                    },
+                    onCreatePlaylistWithSong = { name, song ->
+                        libraryViewModel.createPlaylist(name, initialSong = song)
                     }
                 )
             }

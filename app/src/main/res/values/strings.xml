@@ -38,10 +38,12 @@
 
     <string name="library_title">Koleksi Saya</string>
     <string name="library_subtitle_favorites">%1$d lagu disukai</string>
+    <string name="library_subtitle_playlists">%1$d playlist pribadi</string>
     <string name="library_subtitle_downloaded">%1$d lagu siap offline</string>
     <string name="library_subtitle_saved">%1$d lagu tersimpan</string>
     <string name="library_subtitle_history">%1$d trek pernah diputar</string>
     <string name="library_tab_favorites">Favorit (%1$d)</string>
+    <string name="library_tab_playlists">Playlist (%1$d)</string>
     <string name="library_tab_downloaded">Diunduh (%1$d)</string>
     <string name="library_tab_saved">Tersimpan (%1$d)</string>
     <string name="library_tab_history">Riwayat (%1$d)</string>

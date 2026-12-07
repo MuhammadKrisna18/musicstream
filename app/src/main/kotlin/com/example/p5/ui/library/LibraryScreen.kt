@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -32,6 +33,7 @@ import com.example.p5.ui.library.components.LibraryHistoryHeader
 import com.example.p5.ui.library.components.LibrarySongList
 import com.example.p5.ui.library.components.LibraryTabBar
 import com.example.p5.ui.library.components.LibraryTopHeader
+import com.example.p5.ui.library.components.UserPlaylistsSection
 import com.example.p5.ui.theme.SpacingLg
 import com.example.p5.ui.theme.SpacingMd
 import java.util.Locale
@@ -47,12 +49,17 @@ fun LibraryScreen(
 ) {
     val uiState by libraryViewModel.uiState.collectAsStateWithLifecycle()
     val favoriteSongs = uiState.favoriteSongs
+    val userPlaylists = uiState.userPlaylists
     val downloadedSongs = uiState.downloadedSongs
     val savedSongs = uiState.savedSongs
     val historySongs = uiState.historySongs
     val sortOrder by libraryViewModel.sortOrder.collectAsStateWithLifecycle()
     val selectedArtist by libraryViewModel.selectedArtist.collectAsStateWithLifecycle()
     var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedPlaylistId by remember { mutableStateOf<Long?>(null) }
+    val selectedPlaylist = remember(userPlaylists, selectedPlaylistId) {
+        selectedPlaylistId?.let { id -> userPlaylists.firstOrNull { it.id == id } }
+    }
 
     val favoriteArtists = remember(favoriteSongs) {
         favoriteSongs.map { it.artist }.distinct().filter { it.isNotBlank() }.sorted()
@@ -119,6 +126,7 @@ fun LibraryScreen(
         LibraryTopHeader(
             selectedTab = selectedTab,
             favoriteCount = favoriteSongs.size,
+            playlistCount = userPlaylists.size,
             downloadedCount = downloadedSongs.size,
             savedCount = savedSongs.size,
             historyCount = historySongs.size
@@ -129,11 +137,13 @@ fun LibraryScreen(
         LibraryTabBar(
             selectedTab = selectedTab,
             favoriteCount = favoriteSongs.size,
+            playlistCount = userPlaylists.size,
             downloadedCount = downloadedSongs.size,
             savedCount = savedSongs.size,
             historyCount = historySongs.size,
             onTabSelected = {
                 selectedTab = it
+                selectedPlaylistId = null
                 libraryViewModel.selectArtist(null)
             }
         )
@@ -170,6 +180,27 @@ fun LibraryScreen(
             }
 
             1 -> {
+                UserPlaylistsSection(
+                    playlists = userPlaylists,
+                    selectedPlaylist = selectedPlaylist,
+                    currentSongId = playerState.currentSong?.id,
+                    isPlaying = playerState.isPlaying,
+                    onSelectPlaylist = { selectedPlaylistId = it?.id },
+                    onCreatePlaylist = { name -> libraryViewModel.createPlaylist(name) },
+                    onRenamePlaylist = libraryViewModel::renamePlaylist,
+                    onDeletePlaylist = { playlistId ->
+                        if (selectedPlaylistId == playlistId) {
+                            selectedPlaylistId = null
+                        }
+                        libraryViewModel.deletePlaylist(playlistId)
+                    },
+                    onPlayQueue = onPlayQueue,
+                    onRemoveSongFromPlaylist = libraryViewModel::removeSongFromPlaylist,
+                    onMoreOptionsClick = onMoreOptionsClick
+                )
+            }
+
+            2 -> {
                 val activeDownloads = uiState.activeDownloads
                 if (downloadedSongs.isEmpty() && activeDownloads.isEmpty()) {
                     LibraryEmptyState(
@@ -208,7 +239,7 @@ fun LibraryScreen(
                 }
             }
 
-            2 -> {
+            3 -> {
                 if (savedSongs.isEmpty()) {
                     LibraryEmptyState(
                         icon = Icons.Rounded.BookmarkBorder,

@@ -8,7 +8,7 @@ class MusicDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
 
     companion object {
         const val DATABASE_NAME = "music_offline.db"
-        const val DATABASE_VERSION = 5
+        const val DATABASE_VERSION = 6
 
         const val TABLE_NAME = "downloaded_songs"
         const val COLUMN_ID = "id"
@@ -54,6 +54,27 @@ class MusicDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
         const val TABLE_SEARCH_HISTORY = "search_history"
         const val COLUMN_SH_QUERY = "query"
         const val COLUMN_SH_SEARCHED_AT = "searched_at"
+
+        const val TABLE_USER_PLAYLISTS = "user_playlists"
+        const val COLUMN_UPL_ID = "id"
+        const val COLUMN_UPL_NAME = "name"
+        const val COLUMN_UPL_CREATED_AT = "created_at"
+
+        const val TABLE_USER_PLAYLIST_SONGS = "user_playlist_songs"
+        const val COLUMN_UPLS_PLAYLIST_ID = "playlist_id"
+        const val COLUMN_UPLS_SONG_ID = "song_id"
+        const val COLUMN_UPLS_TITLE = "title"
+        const val COLUMN_UPLS_ARTIST = "artist"
+        const val COLUMN_UPLS_DURATION = "duration"
+        const val COLUMN_UPLS_DURATION_FORMATTED = "duration_formatted"
+        const val COLUMN_UPLS_THUMBNAIL_URL = "thumbnail_url"
+        const val COLUMN_UPLS_WEB_URL = "web_url"
+        const val COLUMN_UPLS_ADDED_AT = "added_at"
+    }
+
+    override fun onConfigure(db: SQLiteDatabase) {
+        super.onConfigure(db)
+        db.setForeignKeyConstraintsEnabled(true)
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -121,6 +142,35 @@ class MusicDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
             );
         """.trimIndent()
         db.execSQL(createSearchHistoryQuery)
+        createUserPlaylistTables(db)
+    }
+
+    private fun createUserPlaylistTables(db: SQLiteDatabase) {
+        val createUserPlaylistsQuery = """
+            CREATE TABLE IF NOT EXISTS $TABLE_USER_PLAYLISTS (
+                $COLUMN_UPL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COLUMN_UPL_NAME TEXT NOT NULL,
+                $COLUMN_UPL_CREATED_AT INTEGER NOT NULL
+            );
+        """.trimIndent()
+        db.execSQL(createUserPlaylistsQuery)
+
+        val createUserPlaylistSongsQuery = """
+            CREATE TABLE IF NOT EXISTS $TABLE_USER_PLAYLIST_SONGS (
+                $COLUMN_UPLS_PLAYLIST_ID INTEGER NOT NULL,
+                $COLUMN_UPLS_SONG_ID TEXT NOT NULL,
+                $COLUMN_UPLS_TITLE TEXT NOT NULL,
+                $COLUMN_UPLS_ARTIST TEXT NOT NULL,
+                $COLUMN_UPLS_DURATION INTEGER NOT NULL,
+                $COLUMN_UPLS_DURATION_FORMATTED TEXT NOT NULL,
+                $COLUMN_UPLS_THUMBNAIL_URL TEXT NOT NULL,
+                $COLUMN_UPLS_WEB_URL TEXT NOT NULL,
+                $COLUMN_UPLS_ADDED_AT INTEGER NOT NULL,
+                PRIMARY KEY ($COLUMN_UPLS_PLAYLIST_ID, $COLUMN_UPLS_SONG_ID),
+                FOREIGN KEY ($COLUMN_UPLS_PLAYLIST_ID) REFERENCES $TABLE_USER_PLAYLISTS($COLUMN_UPL_ID) ON DELETE CASCADE
+            );
+        """.trimIndent()
+        db.execSQL(createUserPlaylistSongsQuery)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -177,6 +227,9 @@ class MusicDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
                 );
             """.trimIndent()
             db.execSQL(createSavedQuery)
+        }
+        if (oldVersion < 6) {
+            createUserPlaylistTables(db)
         }
     }
 }

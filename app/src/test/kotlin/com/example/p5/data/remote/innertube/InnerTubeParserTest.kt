@@ -468,4 +468,30 @@ class InnerTubeParserTest {
         assertEquals("", song.durationFormatted)
         assertEquals(0, song.durationSeconds)
     }
+
+    @Test
+    fun parsePlayerResponse_selectsHighestBitrateAudioStream() {
+        val playerParser = InnerTubePlayerParser()
+        val json = """
+            {
+              "playabilityStatus": { "status": "OK" },
+              "streamingData": {
+                "adaptiveFormats": [
+                  { "itag": 140, "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"", "bitrate": 128000, "url": "https://example.com/128.m4a" },
+                  { "itag": 251, "mimeType": "audio/webm; codecs=\"opus\"", "bitrate": 160000, "url": "https://example.com/160.webm" }
+                ]
+              },
+              "videoDetails": {
+                "title": "High Quality Track",
+                "author": "Artist",
+                "lengthSeconds": "200"
+              }
+            }
+        """.trimIndent()
+
+        val stream = playerParser.parsePlayerResponse("vid_hq", json)
+        assertEquals("https://example.com/160.webm", stream.streamUrl)
+        assertEquals("webm", stream.format)
+        assertEquals(160000.0, stream.bitrate ?: 0.0, 0.01)
+    }
 }

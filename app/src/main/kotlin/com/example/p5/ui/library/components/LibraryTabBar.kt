@@ -4,12 +4,14 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +40,7 @@ import com.example.p5.ui.theme.StrokeWidthBorder
 fun LibraryTabBar(
     selectedTab: Int,
     favoriteCount: Int,
+    playlistCount: Int,
     downloadedCount: Int,
     savedCount: Int,
     historyCount: Int,
@@ -52,11 +55,13 @@ fun LibraryTabBar(
             .fillMaxWidth()
             .clip(tabContainerShape)
             .background(appColors.card)
+            .horizontalScroll(rememberScrollState())
             .padding(SpacingXs),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         val tabs = listOf(
             stringResource(R.string.library_tab_favorites, favoriteCount),
+            stringResource(R.string.library_tab_playlists, playlistCount),
             stringResource(R.string.library_tab_downloaded, downloadedCount),
             stringResource(R.string.library_tab_saved, savedCount),
             stringResource(R.string.library_tab_history, historyCount)
@@ -81,7 +86,6 @@ fun LibraryTabBar(
 
             Box(
                 modifier = Modifier
-                    .weight(1f)
                     .pressedScale(targetScale = ScalePressedCard, interactionSource = itemSource)
                     .clip(itemShape)
                     .background(itemBg)
@@ -89,7 +93,7 @@ fun LibraryTabBar(
                         interactionSource = itemSource,
                         indication = null
                     ) { onTabSelected(index) }
-                    .padding(vertical = 9.dp),
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
